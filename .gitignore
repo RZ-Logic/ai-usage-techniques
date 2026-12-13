@@ -1,0 +1,12 @@
+# Local archives
+*.zip
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Desktop metadata
+.DS_Store
+Thumbs.db

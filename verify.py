@@ -1,0 +1,215 @@
+"""Recount the ledger, revision comparison and paired extraction grades offline."""
+from collections import Counter
+from fractions import Fraction
+from math import comb
+from pathlib import Path
+import json
+import re
+
+ROOT = Path(__file__).resolve().parent
+
+
+def load(name):
+    return json.loads((ROOT / 'data' / (name + '.json')).read_text(encoding='utf-8'))
+
+
+def check(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def check_review_records(ledger, direct):
+    index = (ROOT / 'EVIDENCE.md').read_text(encoding='utf-8')
+    links = re.findall(r'^\| \[([^\]]+)\]\((evidence/[^)]+)\)', index, re.MULTILINE)
+    expected = [(r['row_id'], f"evidence/{r['topic']}.md#{r['row_id'].lower()}")
+                for r in ledger]
+    check(Counter(links) == Counter(expected), 'Evidence index links')
+    counts = Counter(r['consistency_check'] for r in ledger)
+    check(counts == {'Design grade only': 137, 'Applicability only': 42,
+                     'Design and applicability': 38, 'Proposal missing': 72,
+                     'Outside required set': 86}, 'Consistency check totals')
+    recorded = sum(counts[k] for k in ('Design grade only', 'Applicability only',
+                                      'Design and applicability'))
+    check(recorded == 217, 'Rows with a checker proposal')
+    check(Counter(r['consistency_check'] for r in direct) ==
+          {'Design grade only': 3, 'Applicability only': 1, 'Proposal missing': 4,
+           'Outside required set': 3}, 'Direct proposal types')
+    flagged = [r for r in ledger if 'applicability_flag' in r]
+    named = [r for r in flagged if r['applicability_flag'] == 'Individual field']
+    check(len(flagged) == 145 and len(named) == 140 and
+          sum(r['applicability_flag'] == 'Grouped fields only' for r in flagged) == 5,
+          'Applicability uncertainty flags')
+    for group, only_grade, missing in ((named, 35, 67), (flagged, 36, 68)):
+        c = Counter(r['consistency_check'] for r in group)
+        check(c['Design grade only'] == only_grade and c['Proposal missing'] == missing
+              and not c['Outside required set'], 'Applicability proposal coverage')
+    missing_direct = {r['row_id'] for r in direct if r['consistency_check'] == 'Proposal missing'}
+    check(missing_direct == {'C1b-ST-01', 'C1b-ST-02', 'C2b-VA-01', 'C2b-VA-02'},
+          'Direct entries missing a proposal')
+    by_id = {r['row_id']: r for r in ledger}
+    for key in ('A1-PC-01', 'A1-PC-02'):
+        r = by_id[key]
+        check(all(any(c.isdigit() for c in r[col])
+                  for col in ('baseline_success', 'technique_success', 'effect_points')),
+              'Missing numerical contrast in ' + key)
+    sway = by_id['C1c-SW-01']
+    check(sway['design_grade'] == 'A' and 'direction_only' in sway['flags'] and
+          not sway['baseline_success'] and not sway['technique_success'] and
+          not re.search(r'\d[.]\d|[%≈]', sway['effect_points']),
+          'SWAY should retain the archived grade and only report direction')
+    for key in ('C2b-DC-01', 'C2b-DC-02', 'C2b-DC-03'):
+        check('Table 2' in by_id[key]['figure_location'] and
+              'Table 3' not in by_id[key]['read_depth'], key + ' PDF locator')
+    print(f'Consistency checks | {recorded} recorded | 72 missing | 86 outside required set')
+    print('Proposals | 137 design only | 42 applicability only | 38 both')
+    print('Uncertain applicability | 35 grade only among 140 | 36 among 145 including grouped tags')
+    print('Direct entries missing a proposal |', ', '.join(sorted(missing_direct)))
+
+
+def check_practice_links(topics):
+    """Check both directions between the personal guide and the original topics."""
+    guide = (ROOT / 'PRACTICES.md').read_text(encoding='utf-8')
+    results = (ROOT / 'RESULTS.md').read_text(encoding='utf-8')
+    entries = re.findall(r'^### (.+?)\n\n<details(?: open)?>(.*?)</details>',
+                         guide, re.MULTILINE | re.DOTALL)
+    check(len(entries) == len({title for title, _ in entries}) == 18, 'Guide entries')
+    # The linked headings in these two files use plain words, spaces and hyphens.
+    anchors = {h.lower().replace(' ', '-') for h in re.findall(r'^#{2,3} (.+)$', results, re.M)}
+    expected = set()
+    for title, body in entries:
+        links = re.findall(r'\(RESULTS\.md#([^)]+)\)', body)
+        check(links and set(links) <= anchors, 'Results link for ' + title)
+        related = re.findall(r'\(evidence/([A-Z]\d+)\.md\)', body)
+        check(related, 'Missing topic for ' + title)
+        expected.update((key, title.lower().replace(' ', '-')) for key in related)
+    actual = set()
+    for topic in topics:
+        key = topic['id']
+        page = (ROOT / 'evidence' / (key + '.md')).read_text(encoding='utf-8')
+        for anchor in re.findall(r'\(\.\./PRACTICES\.md#([^)]+)\)', page):
+            actual.add((key, anchor))
+    check(actual == expected, 'Guide and topic links disagree')
+    linked = {key for key, _ in actual}
+    check(len(linked) == 20, 'Topics linked to the guide')
+    print(f'{len(entries)} personal entries | {len(linked)} linked research topics')
+
+
+def check_filings():
+    rows = load('filing-grades')
+    ids = {(r['filing'], r['field']) for r in rows}
+    reports = {f'f{i:02}' for i in range(1, 9)}
+    weaknesses = {(f, k.split('-')[0]) for f, k in ids if k.startswith('MW')}
+    expected = {(f, f'F{i}') for f in reports for i in range(1, 12)}
+    expected.update((f, f'{w}-M{i}') for f, w in weaknesses for i in range(1, 6))
+    check(len(rows) == len(ids) == 168 and ids == expected, 'N3 field coverage')
+    check(len(weaknesses) == 16 and all(f in reports for f, _ in weaknesses), 'N3 weaknesses')
+    sampled = [r for r in rows if 'check' in r]
+    changed = [r for r in rows if 'revised' in r]
+    checks = Counter(r['check'] for r in sampled)
+    check(checks == {i: 3 if i == 5 else 1 for i in range(1, 19)}, 'N3 sample')
+    check({r['filing'] for r in sampled} == {'f01', 'f07'}, 'N3 sample reports')
+    check(len(changed) == 7 and {r['check'] for r in changed} == {1, 3, 4, 5, 18},
+          'N3 disagreements')
+    check(all(r['revised'] != r['blind'] for r in changed), 'N3 unchanged amendments')
+    accepted = [r for r in sampled if r['check'] >= 8]
+    check(all(r['blind'] == ['correct', 'correct'] for r in accepted) and
+          [r['check'] for r in accepted if 'revised' in r] == [18], 'N3 accepted sample')
+    dates = [r for r in rows if r['filing'] == 'f07' and r['field'].endswith('-M5')]
+    check(len(dates) == 4 and all(r['blind'] == ['correct', 'missed'] and
+          r['revised'] == ['wrong', 'correct'] for r in dates), 'N3 date reversals')
+    inferred = [r for r in rows if r['filing'] == 'f08' and r['field'].endswith('-M5')]
+    check({r['field'] for r in inferred} == {'MW1-M5', 'MW2-M5', 'MW3-M5'} and
+          all(r['blind'] == ['missed', 'correct'] and 'check' not in r and
+              'revised' not in r for r in inferred), 'N3 inferred f08 scenario inputs')
+
+    def count(items, stage):
+        def grade(r):
+            if stage == 'blind' or (stage == 'restore' and r in dates):
+                return r['blind']
+            if stage == 'extend' and r in inferred:
+                return ['correct', r['blind'][1]]
+            return r.get('revised', r['blind'])
+        pairs = [grade(r) for r in items]
+        check(all(len(p) == 2 for p in pairs), 'N3 pair length')
+        totals = [Counter(side) for side in zip(*pairs)]
+        return [tuple(c[g] for g in ('correct', 'partly', 'wrong', 'missed')) for c in totals]
+
+    before = count(rows, 'blind')
+    after = count(rows, 'final')
+    restored = count(rows, 'restore')
+    extended = count(rows, 'extend')
+    check(before == [(159, 6, 0, 3), (159, 3, 0, 6)], 'N3 blind grades')
+    check(after == [(155, 6, 4, 3), (164, 2, 0, 2)], 'N3 amended grades')
+    check(restored == [(159, 6, 0, 3), (160, 2, 0, 6)], 'N3 date sensitivity')
+    check(extended == [(158, 6, 4, 0), (164, 2, 0, 2)], 'N3 inferred f08 sensitivity')
+    plain = [r for r in rows if r['judgment'] is False]
+    check(len(plain) == 147 and count(plain, 'blind') == [(146, 1, 0, 0)] * 2 and
+          count(plain, 'final') == [(145, 2, 0, 0), (146, 1, 0, 0)], 'N3 unflagged fields')
+    print(f"N3 changed | {len(set(r['check'] for r in changed))}/{len(checks)} checks | "
+          f"{len(changed)}/{len(sampled)} field pairs")
+    for label, totals in [('blind', before), ('after spot check', after),
+                          ('original f07 dates only restored', restored),
+                          ('inferred f08 date scenario', extended)]:
+        print(f'N3 {label} | Haiku {totals[0][0]} | Sol {totals[1][0]}')
+
+
+def main():
+    ledger, topics, pairs = map(load, ('ledger', 'topics', 'revisions'))
+    check(len(set(r['row_id'] for r in ledger)) == len(ledger) == 375, 'Ledger IDs')
+    check(len(set(r['id'] for r in topics)) == len(topics) == 37, 'Topics')
+    check(sum(r['current'] for r in topics) == 7, 'Original practices')
+    counts = Counter(r['topic'] for r in ledger)
+    check(counts == Counter({t['id']:t['entries'] for t in topics}), 'Topic totals')
+    for t in topics:
+        page = (ROOT / 'evidence' / (t['id'] + '.md')).read_text(encoding='utf-8')
+        check(page.count('\n## ') == counts[t['id']], t['id'])
+        for r in ledger:
+            if r['topic'] == t['id']:
+                key = r['row_id']
+                _, heading, body = page.partition('\n## ' + key + '\n')
+                check(heading, key)
+                section = body.partition('\n## ')[0]
+                check(f"**Design {r['design_grade']}**" in section, key + ' grade')
+                check(f"| Consistency check | {r['consistency_check']} |" in section,
+                      key + ' consistency check')
+                flag = r.get('applicability_flag')
+                check(('| Applicability uncertainty |' in section) == bool(flag),
+                      key + ' uncertainty flag presence')
+                if flag:
+                    check(f'| Applicability uncertainty | {flag} |' in section, key + ' flag')
+                if 'review_note' in r:
+                    check(f"| Review note | {r['review_note']} |" in section, key + ' note')
+    grades = Counter(r['design_grade'] for r in ledger)
+    check(grades == {'A':290, 'O':79, 'C':6}, 'Original grade counts')
+    direct = [r for r in ledger if 'direct' in (r['transfer_claude'], r['transfer_codex'])]
+    check(len(direct) == 11, 'Direct rows')
+    print('37 topics | 7 starting practices | 375 records | 11 direct')
+    print('Original grades', dict(sorted(grades.items())))
+    check_review_records(ledger, direct)
+    check_practice_links(topics)
+    check(len(set(p['task'] for p in pairs)) == len(pairs) == 30, 'Task IDs')
+    for p in pairs:
+        check(all(isinstance(x, int) and x >= 0 for k,x in p.items() if k!='task'), p['task'])
+        check(p['original'] == p['retained'] + p['removed'], p['task'])
+        check(p['revised'] == p['retained'] + p['introduced'], p['task'])
+    totals = {k:sum(t[k] for t in pairs) for k in pairs[0] if k != 'task'}
+    check(totals == dict(original=60,revised=41,retained=28,removed=32,introduced=13), 'Groups')
+    better = sum(t['original'] > t['revised'] for t in pairs)
+    worse = sum(t['original'] < t['revised'] for t in pairs)
+    ties = len(pairs) - better - worse
+    new = [t for t in pairs if t['introduced']]
+    mixed = sum(t['removed'] > 0 for t in new)
+    check((better, worse, ties, len(new), mixed) == (12,4,14,9,8), 'Revision counts')
+    n = better + worse
+    tail = sum(comb(n,i) for i in range(min(better,worse) + 1))
+    pvalue = min(Fraction(1), Fraction(2*tail, 2**n))
+    print('Groups',totals)
+    print(f'Tasks | {better} better | {worse} worse | {ties} tied')
+    print(f'{len(new)} with new problems | {mixed} also repaired a problem')
+    print(f'Exact two-sided sign test p = {float(pvalue):.6f}')
+    check_filings()
+
+
+if __name__ == '__main__':
+    main()
+
