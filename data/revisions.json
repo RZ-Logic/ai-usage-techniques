@@ -1,0 +1,242 @@
+[
+  {
+    "task": "P01",
+    "original": 0,
+    "revised": 0,
+    "removed": 0,
+    "retained": 0,
+    "introduced": 0
+  },
+  {
+    "task": "P02",
+    "original": 1,
+    "revised": 0,
+    "removed": 1,
+    "retained": 0,
+    "introduced": 0
+  },
+  {
+    "task": "P03",
+    "original": 6,
+    "revised": 3,
+    "removed": 3,
+    "retained": 3,
+    "introduced": 0
+  },
+  {
+    "task": "P04",
+    "original": 2,
+    "revised": 4,
+    "removed": 1,
+    "retained": 1,
+    "introduced": 3
+  },
+  {
+    "task": "P05",
+    "original": 5,
+    "revised": 3,
+    "removed": 3,
+    "retained": 2,
+    "introduced": 1
+  },
+  {
+    "task": "P06",
+    "original": 3,
+    "revised": 2,
+    "removed": 1,
+    "retained": 2,
+    "introduced": 0
+  },
+  {
+    "task": "P07",
+    "original": 0,
+    "revised": 0,
+    "removed": 0,
+    "retained": 0,
+    "introduced": 0
+  },
+  {
+    "task": "P08",
+    "original": 1,
+    "revised": 1,
+    "removed": 1,
+    "retained": 0,
+    "introduced": 1
+  },
+  {
+    "task": "P09",
+    "original": 6,
+    "revised": 3,
+    "removed": 3,
+    "retained": 3,
+    "introduced": 0
+  },
+  {
+    "task": "P10",
+    "original": 0,
+    "revised": 0,
+    "removed": 0,
+    "retained": 0,
+    "introduced": 0
+  },
+  {
+    "task": "P11",
+    "original": 2,
+    "revised": 1,
+    "removed": 1,
+    "retained": 1,
+    "introduced": 0
+  },
+  {
+    "task": "P12",
+    "original": 0,
+    "revised": 0,
+    "removed": 0,
+    "retained": 0,
+    "introduced": 0
+  },
+  {
+    "task": "P13",
+    "original": 1,
+    "revised": 2,
+    "removed": 1,
+    "retained": 0,
+    "introduced": 2
+  },
+  {
+    "task": "P14",
+    "original": 8,
+    "revised": 3,
+    "removed": 5,
+    "retained": 3,
+    "introduced": 0
+  },
+  {
+    "task": "P15",
+    "original": 2,
+    "revised": 0,
+    "removed": 2,
+    "retained": 0,
+    "introduced": 0
+  },
+  {
+    "task": "P16",
+    "original": 0,
+    "revised": 0,
+    "removed": 0,
+    "retained": 0,
+    "introduced": 0
+  },
+  {
+    "task": "P17",
+    "original": 2,
+    "revised": 2,
+    "removed": 1,
+    "retained": 1,
+    "introduced": 1
+  },
+  {
+    "task": "P18",
+    "original": 2,
+    "revised": 0,
+    "removed": 2,
+    "retained": 0,
+    "introduced": 0
+  },
+  {
+    "task": "P19",
+    "original": 5,
+    "revised": 6,
+    "removed": 1,
+    "retained": 4,
+    "introduced": 2
+  },
+  {
+    "task": "P20",
+    "original": 1,
+    "revised": 0,
+    "removed": 1,
+    "retained": 0,
+    "introduced": 0
+  },
+  {
+    "task": "P21",
+    "original": 0,
+    "revised": 0,
+    "removed": 0,
+    "retained": 0,
+    "introduced": 0
+  },
+  {
+    "task": "P22",
+    "original": 2,
+    "revised": 2,
+    "removed": 1,
+    "retained": 1,
+    "introduced": 1
+  },
+  {
+    "task": "P23",
+    "original": 0,
+    "revised": 0,
+    "removed": 0,
+    "retained": 0,
+    "introduced": 0
+  },
+  {
+    "task": "P24",
+    "original": 0,
+    "revised": 0,
+    "removed": 0,
+    "retained": 0,
+    "introduced": 0
+  },
+  {
+    "task": "P25",
+    "original": 1,
+    "revised": 1,
+    "removed": 0,
+    "retained": 1,
+    "introduced": 0
+  },
+  {
+    "task": "P26",
+    "original": 1,
+    "revised": 1,
+    "removed": 1,
+    "retained": 0,
+    "introduced": 1
+  },
+  {
+    "task": "P27",
+    "original": 4,
+    "revised": 3,
+    "removed": 1,
+    "retained": 3,
+    "introduced": 0
+  },
+  {
+    "task": "P28",
+    "original": 0,
+    "revised": 0,
+    "removed": 0,
+    "retained": 0,
+    "introduced": 0
+  },
+  {
+    "task": "P29",
+    "original": 5,
+    "revised": 3,
+    "removed": 2,
+    "retained": 3,
+    "introduced": 0
+  },
+  {
+    "task": "P30",
+    "original": 0,
+    "revised": 1,
+    "removed": 0,
+    "retained": 0,
+    "introduced": 1
+  }
+]

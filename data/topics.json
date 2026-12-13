@@ -1,0 +1,520 @@
+[
+  {
+    "id": "T1",
+    "name": "Predict whether the task will pass",
+    "description": "Log a prediction before the run and compare it with the accepted outcome.",
+    "current": false,
+    "entries": 3,
+    "example": {
+      "section": "Compare approaches",
+      "problem": "I don’t know which jobs to give AI",
+      "action": "Before each task, predict whether you’ll be able to use the result without a major rewrite. Record what happened afterward.",
+      "prompt": "",
+      "check": "After several tasks, look for work you repeatedly expected to be easy but had to redo."
+    }
+  },
+  {
+    "id": "T2",
+    "name": "Decide what to delegate",
+    "description": "Keep the final decision with a person when an error would be hard to detect.",
+    "current": false,
+    "entries": 14,
+    "example": {
+      "section": "Plan a task",
+      "problem": "I’m unsure what to hand over",
+      "action": "Split the job into work you can check quickly and decisions you need to make yourself.",
+      "prompt": "Extract the deadlines and fees from these three quotes. Show the source line for each and leave the supplier choice to me.",
+      "check": "Open the original quotes and check the terms that affect the decision."
+    }
+  },
+  {
+    "id": "S1",
+    "name": "Define completion",
+    "description": "Write down what counts as done and how the output will be checked.",
+    "current": false,
+    "entries": 40,
+    "example": {
+      "section": "Five to try first",
+      "problem": "The answer is too vague",
+      "action": "Tell it what you need to do with the answer.",
+      "prompt": "Turn these meeting notes into a task list. For each task, show who’s responsible and when it’s due. Mark anything we didn’t agree on.",
+      "check": "Pick one task and match the owner and date to the notes."
+    }
+  },
+  {
+    "id": "S2",
+    "name": "Mark missing inputs",
+    "description": "Identify the missing fact and which conclusion it blocks.",
+    "current": false,
+    "entries": 8,
+    "example": {
+      "section": "Five to try first",
+      "problem": "It makes up missing details",
+      "action": "Paste the notes or document.",
+      "prompt": "Use only this text. Quote the words that support each answer. For each date, tell me what happened that day. If a detail is missing, write ‘not stated’.",
+      "check": "“Shipped on 6 May” tells you when the package left. The delivery date is still unknown."
+    }
+  },
+  {
+    "id": "S3",
+    "name": "Ask questions before starting",
+    "description": "Resolve assumptions that would materially change the result.",
+    "current": false,
+    "entries": 5,
+    "example": {
+      "section": "Plan a task",
+      "problem": "It starts before it understands me",
+      "action": "",
+      "prompt": "Before you plan the trip, ask me up to three questions that would change the itinerary. Wait for my answers.",
+      "check": "The questions should affect real choices, such as travel time, budget or accessibility."
+    }
+  },
+  {
+    "id": "S4",
+    "name": "Review a plan",
+    "description": "Have the person who knows the constraints challenge the plan before execution.",
+    "current": false,
+    "entries": 6,
+    "example": {
+      "section": "Plan a task",
+      "problem": "I keep rewriting the whole report",
+      "action": "",
+      "prompt": "Before you draft the report, give me the section headings and the question each one will answer. Wait for my approval.",
+      "check": "Check that the outline covers the decision the reader needs to make."
+    }
+  },
+  {
+    "id": "S5",
+    "name": "Limit instruction length",
+    "description": "Compare short and long instructions while keeping the actual requirements fixed.",
+    "current": false,
+    "entries": 3,
+    "example": {
+      "section": "Compare approaches",
+      "problem": "My instructions have become a wall of text",
+      "action": "Try the same task in two fresh chats. In one, cut the background and repetitions but keep every requirement.",
+      "prompt": "",
+      "check": "Compare both answers against the same checklist. Restore any detail the shorter request needs."
+    }
+  },
+  {
+    "id": "S6",
+    "name": "Give output examples",
+    "description": "Supply a representative example and specify which features matter.",
+    "current": false,
+    "entries": 2,
+    "example": {
+      "section": "Five to try first",
+      "problem": "The email sounds nothing like me",
+      "action": "Paste a short example of your writing above your draft.",
+      "prompt": "Match the tone and sentence length of my example. Keep the facts in my draft. Don’t copy names or promises from the example.",
+      "check": "Read it aloud. Check that the rewrite hasn’t added a commitment."
+    }
+  },
+  {
+    "id": "S7",
+    "name": "Keep a written specification",
+    "description": "Put requirements and acceptance conditions in a versioned document.",
+    "current": false,
+    "entries": 2,
+    "example": {
+      "section": "Fix recurring problems",
+      "problem": "Different chats use different requirements",
+      "action": "Keep one dated brief with the goal, required details and an example of an acceptable answer. Share the latest copy when you start work.",
+      "prompt": "Check this draft against the attached brief. List any missing requirement and where you looked for it.",
+      "check": "Change one requirement in the brief and check that the next draft follows it."
+    }
+  },
+  {
+    "id": "C1",
+    "name": "Write rules from observed mistakes",
+    "description": "Turn a recurring error into one clear rule. Retest the original failure.",
+    "current": false,
+    "entries": 19,
+    "example": {
+      "section": "Fix recurring problems",
+      "problem": "It keeps making the same mistake",
+      "action": "Turn the last mistake into a short instruction. Retry the task it got wrong.",
+      "prompt": "Keep all prices in the currency shown in the source. If the currency is missing, mark it unknown.",
+      "check": "Check the original mistake and a second example with a different currency."
+    }
+  },
+  {
+    "id": "C2",
+    "name": "Curate skills and tools",
+    "description": "Test a selected capability on a real task with and without it.",
+    "current": false,
+    "entries": 28,
+    "example": {
+      "section": "Tools and code",
+      "problem": "I’m deciding whether to add a tool",
+      "action": "Try the same task with the tool switched off and on. For a PDF reader, use a table you’ve already checked by hand.",
+      "prompt": "",
+      "check": "Compare the extracted rows, totals and time spent correcting them."
+    }
+  },
+  {
+    "id": "C3",
+    "name": "Validate generated instructions",
+    "description": "Read generated context files and compare performance before adopting them.",
+    "current": false,
+    "entries": 11,
+    "example": {
+      "section": "Tools and code",
+      "problem": "AI wrote its own project instructions",
+      "action": "Read the suggested file before adopting it. Check every command and path, then try a familiar task with and without the file.",
+      "prompt": "",
+      "check": "Confirm that the intended tests actually ran. Compare mistakes and time spent."
+    }
+  },
+  {
+    "id": "C4",
+    "name": "Choose what loads automatically",
+    "description": "Keep critical constraints visible and put specialist detail within reach.",
+    "current": false,
+    "entries": 2,
+    "example": {
+      "section": "Tools and code",
+      "problem": "It misses a rule buried in a long guide",
+      "action": "Put a rule that always matters in the standing instructions. Keep occasional details in a separate guide and say when to open it.",
+      "prompt": "Always include units with measurements. For international orders, also check the shipping guide.",
+      "check": "Try one domestic and one international order. Check the units on both and the extra shipping rule on the second."
+    }
+  },
+  {
+    "id": "C5",
+    "name": "Start a fresh session with a handoff",
+    "description": "Record decisions, remaining work and the checks that still have to pass.",
+    "current": false,
+    "entries": 8,
+    "example": {
+      "section": "Five to try first",
+      "problem": "The chat has lost track of decisions",
+      "action": "",
+      "prompt": "Write a short note for the next chat. List the goal, decisions we made, options we ruled out and the next unfinished step.",
+      "check": "Check that your latest correction is there. Paste the note into a new chat."
+    }
+  },
+  {
+    "id": "C6",
+    "name": "Separate working contexts",
+    "description": "Use distinct agents to isolate evidence and keep the lead’s context manageable.",
+    "current": false,
+    "entries": 1,
+    "example": {
+      "section": "Use multiple chats",
+      "problem": "Two documents keep getting mixed up",
+      "action": "Use a separate chat for each document. Bring the two summaries and their source passages into one chat for comparison.",
+      "prompt": "Summarize only this document. Label each point with the document title and page or section.",
+      "check": "Pick a detail unique to one document and make sure the comparison attributes it correctly."
+    }
+  },
+  {
+    "id": "C7",
+    "name": "Limit the available tools",
+    "description": "Give the task a small set of relevant tools and measure whether routing improves.",
+    "current": false,
+    "entries": 4,
+    "example": {
+      "section": "Tools and code",
+      "problem": "It keeps choosing the wrong tool",
+      "action": "If you can choose which tools are available, repeat the task with only the ones it needs. For a local file summary, start with the file reader.",
+      "prompt": "",
+      "check": "Did it use the right document and miss fewer details? Check whether a necessary tool was left out."
+    }
+  },
+  {
+    "id": "C8",
+    "name": "Maintain persistent instructions",
+    "description": "Check remembered commands, file paths and conventions against the current project.",
+    "current": true,
+    "entries": 9,
+    "example": {
+      "section": "Fix recurring problems",
+      "problem": "It keeps following an old instruction",
+      "action": "Review any saved preferences and project notes. Correct outdated instructions where they’re stored. If you use a template, update that too.",
+      "prompt": "",
+      "check": "Start a new task and check which value it actually uses, such as your preferred currency."
+    }
+  },
+  {
+    "id": "V1",
+    "name": "Keep an independent acceptance check",
+    "description": "Reserve examples that the author cannot tune the answer against.",
+    "current": false,
+    "entries": 7,
+    "example": {
+      "section": "Check an answer",
+      "problem": "The formula works only on my example",
+      "action": "Keep a few cases with known answers out of the chat. Once you have the formula, run those cases yourself.",
+      "prompt": "",
+      "check": "Try zero sales, a refund and a normal sale. Compare all three results with your own calculation."
+    }
+  },
+  {
+    "id": "V2",
+    "name": "Review in a fresh context",
+    "description": "Give the reviewer the task and the artifact without the author’s reasoning.",
+    "current": true,
+    "entries": 32,
+    "example": {
+      "section": "Five to try first",
+      "problem": "It keeps agreeing with its own draft",
+      "action": "Open a new chat. Paste the original request and the draft, leaving out the conversation that produced it.",
+      "prompt": "What did this draft miss? Quote the part of my request it failed to meet. If it meets the request, say so.",
+      "check": "Check each criticism against the request before accepting an edit."
+    }
+  },
+  {
+    "id": "V3",
+    "name": "Use a second model family",
+    "description": "Measure which verified findings the outside read adds to the first review.",
+    "current": true,
+    "entries": 12,
+    "example": {
+      "section": "Use multiple chats",
+      "problem": "I want a second opinion from a different AI",
+      "action": "If you have access to another model, give it the source and the same draft. Keep the first review private until the second one finishes.",
+      "prompt": "Find claims that go beyond this source. For each one, quote the draft and the closest supporting passage.",
+      "check": "Count only extra problems you can confirm. Two comments about the same error count once."
+    }
+  },
+  {
+    "id": "V4",
+    "name": "Assign a red team",
+    "description": "Have a separate reviewer challenge the conclusion. Record what changed.",
+    "current": true,
+    "entries": 4,
+    "example": {
+      "section": "Check an answer",
+      "problem": "My plan looks a little too convincing",
+      "action": "Give a separate reviewer the plan and its assumptions.",
+      "prompt": "Make the strongest case against this plan. Which assumption could change the decision? Name one piece of evidence that would settle it.",
+      "check": "Verify the objection. Record whether it actually changes your plan."
+    }
+  },
+  {
+    "id": "V5",
+    "name": "Blind the comparison",
+    "description": "Hide authorship, balance presentation order and log disagreements.",
+    "current": false,
+    "entries": 12,
+    "example": {
+      "section": "Check an answer",
+      "problem": "I might favour a draft because of who wrote it",
+      "action": "Remove the authors’ names. Ask a reviewer to compare both versions, then swap their order in a fresh chat.",
+      "prompt": "Which draft explains the refund policy more accurately? Compare both with the policy and quote any mismatch.",
+      "check": "If the winner changes when you swap the order, inspect the disputed lines yourself."
+    }
+  },
+  {
+    "id": "V6",
+    "name": "Repeat the task",
+    "description": "Measure the spread across runs and how often every run succeeds.",
+    "current": false,
+    "entries": 2,
+    "example": {
+      "section": "Check an answer",
+      "problem": "I get a different answer every time",
+      "action": "Repeat the same question with the same material in three fresh chats. Compare one fact that should stay fixed.",
+      "prompt": "",
+      "check": "If the delivery date changes, check the original order. Three matching guesses can still be wrong."
+    }
+  },
+  {
+    "id": "V7",
+    "name": "Target human review by consequence",
+    "description": "Review high-impact decisions directly and sample the rest.",
+    "current": false,
+    "entries": 22,
+    "example": {
+      "section": "Check an answer",
+      "problem": "There’s too much to check line by line",
+      "action": "Check every detail that could change your decision. Then pick a few answers at random, including ones the reviewer approved.",
+      "prompt": "",
+      "check": "If the same date appears in four rows, trace all four back to the source. One mistake can repeat."
+    }
+  },
+  {
+    "id": "V8",
+    "name": "Test a test-first instruction",
+    "description": "Compare the extra sentence with a control. Record which tests ran and when.",
+    "current": false,
+    "entries": 4,
+    "example": {
+      "section": "Tools and code",
+      "problem": "I want to test whether asking for tests first helps",
+      "action": "Try the same bug fix twice on separate copies. Add this line to only one request.",
+      "prompt": "First write a test that fails because of the reported bug. Run it, fix the bug, then rerun the test and show both results.",
+      "check": "Check the run order and the actual fix in both copies. A new test file alone doesn’t prove the test failed first."
+    }
+  },
+  {
+    "id": "O1",
+    "name": "Divide search and review into specialties",
+    "description": "Separate subject coverage from the number of people or agents covering it.",
+    "current": true,
+    "entries": 21,
+    "example": {
+      "section": "Use multiple chats",
+      "problem": "One reviewer keeps missing an entire topic",
+      "action": "Assign each chat a different part of the review. For an event plan, have one check the budget, another the schedule and another accessibility.",
+      "prompt": "",
+      "check": "Confirm that someone covered every topic. If you use fewer chats, reassign their work explicitly."
+    }
+  },
+  {
+    "id": "O2",
+    "name": "Let agents coordinate directly",
+    "description": "Compare peer communication with a lead collecting independent outputs.",
+    "current": false,
+    "entries": 4,
+    "example": {
+      "section": "Tools and code",
+      "problem": "My AI agents disagree about shared work",
+      "action": "If your system lets agents talk directly, try one run where they coordinate and another where one lead passes messages. Keep the assignments fixed.",
+      "prompt": "",
+      "check": "Count conflicting changes, missed handoffs and the time spent resolving them."
+    }
+  },
+  {
+    "id": "O3",
+    "name": "Add checkpoints to long runs",
+    "description": "Pause at decisions that would be expensive to reverse.",
+    "current": false,
+    "entries": 3,
+    "example": {
+      "section": "Plan a task",
+      "problem": "A mistake would mean starting over",
+      "action": "Agree on a stopping point before a large task.",
+      "prompt": "Edit the first two product descriptions. Show me the changes and wait for approval before editing the other 48.",
+      "check": "Check the sample and confirm the remaining descriptions are untouched."
+    }
+  },
+  {
+    "id": "O4",
+    "name": "Run independent sessions in parallel",
+    "description": "Track integration and review time as well as execution time.",
+    "current": false,
+    "entries": 4,
+    "example": {
+      "section": "Use multiple chats",
+      "problem": "I need two independent tasks done together",
+      "action": "Work on the invitation in one chat and a packing list in another. Give both the same confirmed event details.",
+      "prompt": "",
+      "check": "Check that dates and location agree. Include the time you spent combining the results when judging time saved."
+    }
+  },
+  {
+    "id": "M1",
+    "name": "Choose a model for each role",
+    "description": "Separate collection, verification, adjudication and synthesis. Test any cheaper replacement.",
+    "current": true,
+    "entries": 6,
+    "example": {
+      "section": "Use multiple chats",
+      "problem": "I use different AI models for different jobs",
+      "action": "Try one model for drafting and another for checking. Next time, change only the checker and give it the exact same draft.",
+      "prompt": "",
+      "check": "Which checker caught more real mistakes? Count false alarms and the work needed to settle them."
+    }
+  },
+  {
+    "id": "M2",
+    "name": "Choose effort by task",
+    "description": "Measure the effect of changing effort for one role at a time.",
+    "current": true,
+    "entries": 10,
+    "example": {
+      "section": "Use multiple chats",
+      "problem": "Is the slower setting worth it?",
+      "action": "If your app offers effort settings, run the same task on two settings. Keep the model, files and question fixed.",
+      "prompt": "",
+      "check": "Compare factual mistakes and total time, including corrections. A longer explanation alone earns no extra credit."
+    }
+  },
+  {
+    "id": "M3",
+    "name": "Improve a prompt against an evaluation",
+    "description": "Keep separate development and evaluation tasks.",
+    "current": false,
+    "entries": 7,
+    "example": {
+      "section": "Compare approaches",
+      "problem": "I keep tweaking a prompt for one example",
+      "action": "Use three old requests to improve your prompt. Save three different requests for the final comparison. Run both prompts on those unseen requests.",
+      "prompt": "",
+      "check": "Keep the new prompt only if it improves the new examples on the criteria you chose."
+    }
+  },
+  {
+    "id": "M4",
+    "name": "Select from multiple candidates",
+    "description": "Compare the actual selector’s choice with a single attempt and the best available attempt.",
+    "current": false,
+    "entries": 21,
+    "example": {
+      "section": "Compare approaches",
+      "problem": "I want to know if generating options helps",
+      "action": "Save the first answer. Generate two more. Pick one before you look up the correct answer, then score all three.",
+      "prompt": "",
+      "check": "Compare your pick with the first answer and the best of the three. Did you actually pick the better one?"
+    }
+  },
+  {
+    "id": "H1",
+    "name": "Retain planning decisions",
+    "description": "Write down the trade-offs a human must decide before delegating implementation.",
+    "current": false,
+    "entries": 6,
+    "example": {
+      "section": "Plan a task",
+      "problem": "I want to make the final call",
+      "action": "",
+      "prompt": "Compare these two venues on cost, travel time and capacity. Show what I give up with each choice. Let me pick before you draft the invitation.",
+      "check": "You choose which trade-off matters. The invitation should use the venue you chose."
+    }
+  },
+  {
+    "id": "H2",
+    "name": "Practise without assistance",
+    "description": "Study the reasoning behind an example and try the next task independently.",
+    "current": false,
+    "entries": 21,
+    "example": {
+      "section": "Fix recurring problems",
+      "problem": "I want to learn the skill myself",
+      "action": "Give AI one paragraph. Keep a second paragraph for solo practice.",
+      "prompt": "Improve the first paragraph and explain one change that makes it clearer. Leave the next one for me to rewrite.",
+      "check": "Try the same change on the second paragraph without help. Can you explain why it works?"
+    }
+  },
+  {
+    "id": "H3",
+    "name": "Maintain a personal failure log",
+    "description": "Record the mistake, what would catch it and whether it happened again.",
+    "current": false,
+    "entries": 0,
+    "example": {
+      "section": "Fix recurring problems",
+      "problem": "I forget which fixes worked",
+      "action": "Keep a three-column note with the mistake, the change you tried and whether the mistake happened again.",
+      "prompt": "",
+      "check": "A useful entry could read “Invented a deadline / ask for the source line / correct on the next two tasks.”"
+    }
+  },
+  {
+    "id": "H4",
+    "name": "Measure on your own tasks",
+    "description": "Replay representative work under a fixed scoring rule and report new failures alongside fixes.",
+    "current": false,
+    "entries": 12,
+    "example": {
+      "section": "Compare approaches",
+      "problem": "I want to know if a tip works for me",
+      "action": "Pick a few typical tasks. Define success before you start, then run each task with and without the tip.",
+      "prompt": "",
+      "check": "Count fixes, new errors and minutes spent checking. One impressive answer can hide a worse result elsewhere."
+    }
+  }
+]
