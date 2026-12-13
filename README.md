@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="PRACTICES.md"><img src="assets/badges/techniques.svg" alt="18 techniques and lessons from my experiments"/></a>
+  <a href="PRACTICES.md"><img src="assets/badges/techniques.svg" alt="19 techniques and lessons from my experiments"/></a>
   <a href="CATALOGUE.md"><img src="assets/badges/catalogue.svg" alt="37 research topics"/></a>
   <a href="#-my-workflows"><img src="assets/badges/workflows.svg" alt="8 workflows including 2 adaptations"/></a>
   <a href="EVIDENCE.md"><img src="assets/badges/evidence.svg" alt="375 evidence entries"/></a>
@@ -65,7 +65,7 @@ Across eight annual reports, every quotation matched. Haiku used one assessment 
 
 </details>
 
-[**Explore all 18 techniques and lessons**](PRACTICES.md) · [What I would stop doing](PRACTICES.md#what-i-would-stop-doing)
+[**Explore all 19 techniques and lessons**](PRACTICES.md) · [What I would stop doing](PRACTICES.md#what-i-would-stop-doing)
 
 ## 🧰 My workflows
 
@@ -168,7 +168,7 @@ The original plan marked these seven as already in use. The [full catalogue](CAT
 | [C8](evidence/C8.md) | Persistent memory and instructions | Correct stale project instructions. Removing three memory rules gave too little evidence to judge memory as a whole. |
 | [V2](evidence/V2.md) | Fresh-context review | Give the reviewer a concrete task and a way to demonstrate a failure. A short review without execution missed every defect in one replay. |
 | [V3](evidence/V3.md) | Cross-vendor review | Keep an independent read for consequential work. Verify its extra claims. |
-| [V4](evidence/V4.md) | Red team arguing the opposite | Record which objections change the answer. The isolated benefit remains unknown. |
+| [V4](evidence/V4.md) | Red team arguing the opposite | Record which objections change the answer. After a strong code review, a red-team critic led a plain check on [four patches to one](RESULTS.md#red-team-after-a-strong-review), short of significance. I keep it and check every point. |
 | [O1](evidence/O1.md) | Parallel search and review | Assign specialist agents to individual areas alongside general reviewers. Give a bounded fix to one implementer. |
 | [M1](evidence/M1.md) | Different models for different roles | The comparisons changed several things at once. The best mix remains open. |
 | [M2](evidence/M2.md) | High effort by default, maximum for key roles | I kept high effort for fixes. Checks flagged [24 of 53 patches at high effort and 33 at medium](RESULTS.md#effort-and-test-first-instructions). Medium used 18% fewer weighted tokens. |

@@ -31,7 +31,7 @@ def check_guide(page, url):
             page.locator("#grade").select_option("direct")
             expect(page.locator("#entries details")).to_have_count(11)
         elif view == "practices":
-            for count in (18, 0):
+            for count in (19, 0):
                 page.locator("#ptoggle").click()
                 expect(page.locator("details.practice[open]")).to_have_count(count)
             page.locator("#pgroup").select_option(label="Models and effort")

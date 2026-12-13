@@ -25,7 +25,7 @@ Run this in the directory containing `verify.py` with Python 3.10 or newer. Only
 python verify.py
 ```
 
-Expected output includes `37 topics`, `375 records`, `217 recorded | 72 missing | 86 outside required set`, `18 personal entries | 20 linked research topics`, `12 better | 4 worse | 14 tied`, `p = 0.076813` and `N3 after spot check | Haiku 155 | Sol 164`. The script also checks the proposal types, the two ways of counting uncertain applicability, links between techniques and results, and both N3 date scenarios. It cannot rerun model calls, inspect the private review records, verify the original grading judgments or reconstruct the full development environments.
+Expected output includes `37 topics`, `375 records`, `217 recorded | 72 missing | 86 outside required set`, `19 personal entries | 20 linked research topics`, `12 better | 4 worse | 14 tied`, `p = 0.076813` and `N3 after spot check | Haiku 155 | Sol 164`. The script also checks the proposal types, the two ways of counting uncertain applicability, links between techniques and results, and both N3 date scenarios. It cannot rerun model calls, inspect the private review records, verify the original grading judgments or reconstruct the full development environments.
 
 ### Build and test the interactive guide
 

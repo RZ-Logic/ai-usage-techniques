@@ -87,7 +87,7 @@ def check_practice_links(topics):
     results = (ROOT / 'RESULTS.md').read_text(encoding='utf-8')
     entries = re.findall(r'^### (.+?)\n\n<details(?: open)?>(.*?)</details>',
                          guide, re.MULTILINE | re.DOTALL)
-    check(len(entries) == len({title for title, _ in entries}) == 18, 'Guide entries')
+    check(len(entries) == len({title for title, _ in entries}) == 19, 'Guide entries')
     # The linked headings in these two files use plain words, spaces and hyphens.
     anchors = {h.lower().replace(' ', '-') for h in re.findall(r'^#{2,3} (.+)$', results, re.M)}
     expected = set()

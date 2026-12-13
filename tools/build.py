@@ -112,7 +112,7 @@ def check_sources(paths):
         for card in doc.select("details"):
             require(card.select_one("summary strong") and card.select_one("p,table"),
                     f"{name} has an incomplete dropdown")
-    for name, n in (("README", 10), ("PRACTICES", 18), ("CATALOGUE", 37), ("EVIDENCE", 37)):
+    for name, n in (("README", 10), ("PRACTICES", 19), ("CATALOGUE", 37), ("EVIDENCE", 37)):
         doc = docs[name + ".md"]
         require(len(doc.select("details")) == n and len(doc.select("details[open]")) == 1,
                 f"Check dropdown counts in {name}.md")
