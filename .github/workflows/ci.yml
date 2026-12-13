@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches-ignore: [gh-pages]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Keep main builds in order, including the deployment step.
+concurrency:
+  group: guide-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  check:
+    name: Verify research and test guide
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14'
+          cache: pip
+          cache-dependency-path: tools/requirements.txt
+      - name: Reproduce published calculations
+        run: python verify.py
+      - name: Install guide tools
+        run: python -m pip install -r tools/requirements.txt
+      - name: Check evidence, links and badges, then build the guide
+        run: python tools/build.py
+      - name: Test the desktop and mobile guide
+        env:
+          PLAYWRIGHT_CHANNEL: chrome
+        run: python tools/smoke.py
+      - name: Upload the tested site
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site/
+
+  deploy:
+    name: Publish guide
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.repository == 'RZ-Logic/ai-usage-techniques'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - name: Deploy the verified artifact
+        id: pages
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -5,7 +5,7 @@
 <!-- /github-navigation -->
 
 <p align="center">
-  <img src="assets/using-ai-well.png" alt="Using AI Well — Research, writing, analysis, and code" width="100%"/>
+  <img src="assets/using-ai-well.webp" alt="Using AI Well — Research, writing, analysis, and code" width="100%"/>
 </p>
 
 <h1 align="center">AI Usage Techniques Research</h1>
@@ -29,6 +29,7 @@
   <a href="LICENSE"><img src="assets/badges/research-license.svg" alt="Original research and data licensed under CC BY 4.0"/></a>
   <a href="LICENSE"><img src="assets/badges/code-license.svg" alt="Code licensed under MIT"/></a>
   <a href="DATA.md#run-the-checks"><img src="assets/badges/checks.svg" alt="Run the checks with Python 3.10 or newer"/></a>
+  <a href="https://github.com/RZ-Logic/ai-usage-techniques/actions/workflows/ci.yml"><img src="https://github.com/RZ-Logic/ai-usage-techniques/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status for the research checks and guide on main" height="28"/></a>
 </p>
 
 <p align="center">

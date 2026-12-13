@@ -27,6 +27,21 @@ python verify.py
 
 Expected output includes `37 topics`, `375 records`, `217 recorded | 72 missing | 86 outside required set`, `18 personal entries | 20 linked research topics`, `12 better | 4 worse | 14 tied`, `p = 0.076813` and `N3 after spot check | Haiku 155 | Sol 164`. The script also checks the proposal types, the two ways of counting uncertain applicability, links between techniques and results, and both N3 date scenarios. It cannot rerun model calls, inspect the private review records, verify the original grading judgments or reconstruct the full development environments.
 
+### Build and test the interactive guide
+
+[GitHub Actions](https://github.com/RZ-Logic/ai-usage-techniques/actions/workflows/ci.yml) runs the calculations on pull requests and pushes to working branches, including `main`. It compares the 37 topics and 375 evidence records with the Markdown pages, checks internal links and builds the guide from the same checkout. The browser tests cover navigation, search, filters and expandable sections at desktop and phone widths. Only a successful run on `main` can publish the tested files to GitHub Pages.
+
+To reproduce the site checks locally, use Python 3.14 in a virtual environment and run these commands from the repository root.
+
+```sh
+python -m pip install -r tools/requirements.txt
+python tools/build.py
+python -m playwright install chromium
+python tools/smoke.py
+```
+
+Open `_site/index.html` to preview the result. The build reads the public Markdown, JSON and assets and uses `tools/site-shell.html` for navigation and search. The checks run without model calls. They check internal references and the recorded source URLs, but do not fetch papers or regrade the research.
+
 ### How the exports were built
 
 - The 37 topic IDs come from section 5 of the study plan. The short names, application notes and practical examples were written for this edition. The examples are separate from the recorded comparisons. Seven IDs had been marked current before evaluation.

@@ -11,7 +11,21 @@ ROOT = Path(__file__).resolve().parent
 
 
 def load(name):
-    return json.loads((ROOT / 'data' / (name + '.json')).read_text(encoding='utf-8'))
+    def unique_fields(pairs):
+        record = {}
+        for key, value in pairs:
+            check(key not in record, f'{name}.json has a duplicate field {key!r}')
+            record[key] = value
+        return record
+
+    def invalid_constant(value):
+        raise ValueError(f'{name}.json contains {value}')
+
+    text = (ROOT / 'data' / (name + '.json')).read_text(encoding='utf-8')
+    rows = json.loads(text, object_pairs_hook=unique_fields, parse_constant=invalid_constant)
+    check(isinstance(rows, list) and all(isinstance(row, dict) for row in rows),
+          f'{name}.json must contain an array of records')
+    return rows
 
 
 def check(condition, message):

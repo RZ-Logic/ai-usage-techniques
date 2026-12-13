@@ -1,0 +1,328 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>AI Usage Techniques Research</title>
+<style>
+:root{color-scheme:light;--base:#f6f8fa;--paper:#fff;--ink:#18212d;--muted:#526173;--border:#d2d9e1;--rule:#e3e8ed;--a:#075caf;--teal:#176658;--fill:#e4f3ed;--marker:#e46940}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--base:#0d1117;--paper:#111820;--ink:#e9eef5;--muted:#abb9ca;--border:#344150;--rule:#2a3542;--a:#83baff;--teal:#83dcc6;--fill:#163c36;--marker:#fd926c}}
+*{box-sizing:border-box}
+body{font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--base);color:var(--ink);margin:0;overflow-wrap:anywhere}
+main,.frame{max-width:1120px;margin:auto}
+header{border-bottom:1px solid var(--border);background:var(--paper)}
+.frame,main{padding:0 22px}
+.brand{display:flex;align-items:center;gap:9px;color:var(--ink);font-weight:600;padding:18px 0 11px;font-size:15px}
+.brand svg{color:var(--muted);min-width:21px}
+.brand span{color:var(--muted);font-weight:400}
+.brand small{margin-left:auto;font-size:12px;letter-spacing:.02em;color:var(--muted);font-weight:500}
+nav{display:flex;flex-wrap:wrap;gap:0 24px}
+nav a{color:var(--muted);padding:10px 0;font-size:14px;border-bottom:3px solid transparent;font-weight:500}
+nav a[aria-current]{color:var(--ink);font-weight:600;border-bottom-color:var(--marker)}
+main{margin:22px auto}
+#page{padding:30px 38px 42px;border-radius:8px;border:1px solid var(--border);background:var(--paper)}
+h1,h2,h3{line-height:1.22;margin:30px 0 15px;font-weight:650;scroll-margin:16px}
+h1{font-size:2em;letter-spacing:-.025em;margin-top:0}h2{font-size:1.45em;border-bottom:1px solid var(--rule);padding-bottom:.36em}h3{font-size:1.12em}
+p,ol,ul,blockquote,table{margin:0 0 16px}
+strong,b{font-weight:650}
+a{color:var(--a);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px}
+.byline{color:var(--muted);font-size:14px;margin-top:-3px;line-height:1.75}
+.byline strong{color:var(--ink);font-size:16px}
+.banner{margin:0 0 22px}.banner img{display:block;width:100%;height:auto}
+.badges{text-align:center;line-height:34px}
+.badges a{display:inline-block;max-width:100%;vertical-align:middle}
+.badges img{display:block;max-width:100%;height:auto}
+.badges a:hover{outline:2px solid var(--a);outline-offset:2px}
+.readme-links{color:var(--muted);font-size:15px;line-height:1.85;word-spacing:3px;text-wrap:balance}
+.readme-links a{display:inline-block;word-spacing:normal}
+.readme hr{height:1px;background:var(--border);border:0;margin:20px 0 0}
+.readme hr+h2{margin-top:22px}
+li+li{margin-top:.55em}
+blockquote{margin-left:0;border-left:4px solid var(--border);padding-left:18px;color:var(--muted)}
+ul,ol{padding-left:1.55em}
+table{border-spacing:0;border-collapse:collapse;width:100%;font-size:.93em;line-height:1.51}
+td,th{border:1px solid var(--border);text-align:left;vertical-align:top;padding:10px 14px}
+th{background:var(--base);font-size:.95em}
+tr:nth-child(even){background:color-mix(in srgb,var(--base) 48%,var(--paper))}
+td:first-child{min-width:100px;font-weight:550}table:not(.compact) td:first-child{width:23%}
+td a{font-weight:570}#page.readme tr td:nth-child(2):not(:last-child){width:42%}
+#page.readme table:nth-of-type(2) tr td:first-child{width:8%}
+#page.readme table:nth-of-type(2) tr td:nth-child(2){width:25%}
+#page.readme table:nth-of-type(n+3) tr td:first-child{width:29%}
+code,pre{font:90%/1.5 Consolas,monospace;background:var(--base);padding:.14em .35em;border-radius:4px}
+pre{white-space:pre-wrap;padding:15px}pre code{font-size:1em;padding:0}
+footer{display:flex;justify-content:space-between;gap:8px;padding:17px 0;color:var(--muted);font-size:13px}
+form{display:grid;grid-template-columns:1.45fr 1fr 1fr;gap:10px;background:var(--base);padding:14px;border:1px solid var(--border);border-radius:6px;margin-bottom:16px}
+label{font-size:13px;font-weight:600}
+select,input,button{font:14px "Segoe UI",sans-serif;border:1px solid var(--border);border-radius:5px;color:var(--ink);background:var(--paper);padding:9px;width:100%;min-width:0;margin-top:5px}
+button{cursor:pointer;width:auto;padding:7px 14px}
+details{border-top:1px solid var(--rule);padding:14px 0}summary{cursor:pointer;font-size:15px;line-height:1.6}summary span{font:600 13px/1.3 Consolas,monospace;padding:.12em .38em;margin-right:.5em;color:var(--teal);background:var(--fill);border-radius:3px}
+details p{font-size:.93em;margin:12px 0;color:var(--muted)}
+#num{color:var(--muted);font-size:14px}#reset{float:right}
+@media(max-width:760px){
+.frame,main{padding:0 14px}#page{padding:20px 16px;border-radius:5px}
+h1{font-size:1.65em}h2{font-size:1.3em}
+body{font-size:15px}.brand small{display:none}nav{gap:0 17px}nav a{font-size:13px;padding:7px 0}
+#page table:not(.compact),#page table:not(.compact) :is(tbody,tr,td){display:block;width:100%!important}
+table:not(.compact) thead{display:none}
+table:not(.compact) tr{border:1px solid var(--border);border-radius:5px;margin-bottom:9px}
+table:not(.compact) td{border:none;padding:6px 10px}
+table:not(.compact) td:first-child{background:var(--base);border-bottom:1px solid var(--rule);font-weight:650}
+table:not(.compact) td:last-child{padding-bottom:10px}
+table:not(.compact) td:nth-child(n+2):not(:only-child):not(:nth-child(2):last-child)::before{content:attr(data-label)"  ";display:block;font-size:.84em;font-weight:600;color:var(--muted)}
+.compact td,.compact th{min-width:0;padding:6px 4px;font-size:12px}.compact tr td:first-child{min-width:0}
+.brand{font-size:13px;gap:6px}form{display:block}form label{display:block;margin-bottom:8px}main{margin-top:12px}
+}
+@media(max-width:490px){main{padding:0}#page{border-width:1px 0;border-radius:0}footer{padding:16px;font-size:12px}.brand span{display:none}.compact{table-layout:fixed}.compact tr td:first-child,.compact tr th:first-child{width:30%}}
+.catalogue h1{margin-bottom:9px}
+.catalogue .intro{color:var(--muted);max-width:750px}
+#findForm{grid-template-columns:1.25fr 1fr;gap:20px;background:transparent;border:0;padding:3px 0 0;align-items:start}
+#findForm input,#findForm select{background:var(--base);padding:11px;font-size:15px;line-height:20px;height:45px}
+#catList details{padding:0}
+#catList summary{display:flex;justify-content:space-between;align-items:center;gap:9px;font-size:17px;padding:16px 1px;font-weight:600;list-style:none}
+#catList summary::-webkit-details-marker{display:none}
+#catList summary:after{content:'+';font-size:21px;font-weight:400;color:var(--muted);line-height:1}
+#catList [open] summary:after{content:'−';color:var(--a)}
+#catList [open] summary{color:var(--a);padding-bottom:10px}
+#catList p{font-size:15px;color:var(--ink);margin:0 0 12px}
+#catList .example{background:var(--base);border-left:3px solid var(--teal);padding:12px 14px;margin:10px 0 13px;display:flex;align-items:center;gap:16px;justify-content:space-between}
+#catList .example p{font-size:16px;margin:0;max-width:735px}
+#catList .example button{font-size:13px;white-space:nowrap;margin:0;padding:8px 11px;color:var(--a);font-weight:600}
+#catList .example button:hover{border-color:var(--a)}
+#catList .record{font-size:13px;color:var(--muted);margin-bottom:18px}
+#catList .record a{font-weight:500}
+#catSummary{margin:21px 0 12px;font-size:14px;color:var(--muted);display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#catSummary button{color:var(--a);border:0;font-weight:500;padding:0;margin:0}
+#catList{border-bottom:1px solid var(--border)}
+#catFoot{font-size:14px;color:var(--muted);margin:24px 0 0}
+#catList .empty{margin:24px 0}
+#catList .empty button{color:var(--a)}
+@media(max-width:760px){#findForm{display:block}#catList .example{display:block}#catList .example button{margin-top:10px}#catList summary{font-size:16px}#catSummary{margin:12px 0;gap:8px}#catSummary span{flex-basis:100%}}
+nav{column-gap:21px}
+.personal{line-height:1.7;border-left:3px solid var(--teal);padding:4px 0 4px 13px;margin:12px 0 19px;font-size:15px}
+.practices h1{margin-bottom:12px}
+.practices h1+p{max-width:880px;color:var(--muted);margin-bottom:9px}
+.practices h2{font-size:1.23em;border:0;margin:26px 0 8px}
+.practices .jump-links{font-size:14px;margin-bottom:21px}
+.practices button{color:var(--a);font-weight:550;background:transparent;border:none;margin:0;padding:0;cursor:pointer}
+.practices button:hover{text-decoration:underline}
+#legend{font-size:14px;line-height:1.6;max-width:870px}
+#practiceForm{grid-template-columns:1.35fr 1fr .8fr;gap:16px}
+#practiceBar{display:flex;flex-wrap:wrap;gap:15px;align-items:center;margin-bottom:14px;color:var(--muted);font-size:14px}
+#pcount{margin-right:auto}
+details.practice{border-top:1px solid var(--border);padding:0;scroll-margin-top:15px}
+.practice summary{display:grid;grid-template-columns:1fr auto 18px;column-gap:16px;row-gap:3px;padding:16px 0;align-items:center;list-style:none}
+.practice summary::-webkit-details-marker{display:none}
+.practice summary:after{content:'+';grid-area:1/3/3/4;font-size:22px;color:var(--muted);line-height:1}
+.practice[open] summary:after{content:'−';color:var(--a)}
+.practice summary span{font:inherit;color:var(--ink);background:transparent;padding:0;margin:0}
+.practice .practice-title{font-size:17px;font-weight:640;line-height:1.35}
+.practice[open] .practice-title{color:var(--a)}
+.practice .finding{grid-area:2/1/3/2;color:var(--muted);font-size:14px;line-height:1.5}
+.practice .decision{grid-area:1/2/3/3;font:600 12px/1.5 "Segoe UI",sans-serif;color:var(--teal);background:var(--fill);padding:3px 9px;border-radius:5px}
+.practice[data-state="Quality trade-off"] .decision,.practice[data-state="Pilot"] .decision{color:#994300;background:#fff1dc}
+@media(prefers-color-scheme:dark){.practice[data-state="Quality trade-off"] .decision,.practice[data-state="Pilot"] .decision{color:#ffc085;background:#432c1d}}
+.practice[data-state="Keep current setup"] .decision{color:var(--ink);background:var(--base);border:1px solid var(--border)}
+.practice[data-state="Lesson"] .decision,.practice[data-state="Case study"] .decision{color:var(--a);background:color-mix(in srgb,var(--a) 9%,var(--paper))}
+.practice p{max-width:886px;line-height:1.6;margin:0 0 11px;color:var(--ink)}
+.practice p:last-child{color:var(--muted);font-size:14px;margin-bottom:18px}
+#practices--what-i-would-stop-doing{border-top:1px solid var(--border);padding-top:22px}
+@media(max-width:760px){
+nav{column-gap:13px}
+#practiceForm{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px}
+#practiceForm label{min-width:0;margin:0}
+#practiceForm select{padding:8px 4px;font-size:13px}
+#practiceForm label:first-child{grid-column:1/-1}
+.practice summary{grid-template-columns:1fr 16px;gap:6px}
+.practice .decision{grid-area:1/1;justify-self:start}
+.practice .practice-title{grid-area:2/1;font-size:16px}
+.practice .finding{grid-area:3/1/4/-1}
+.practice summary:after{grid-area:2/2}
+#practiceBar{gap:9px}
+#practiceBar,#practiceBar button{font-size:13px}
+}
+@media(max-width:410px){#practiceForm{grid-template-columns:1fr}}
+
+</style>
+</head><body>
+<header><div class="frame"><div class="brand"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19a2 2 0 0 1 0-4h15V3H5a2 2 0 0 0-2 2v12a4 4 0 0 0 4 4h13v-6M8 7h7M8 10h4"/></svg><span>RZ-Logic / </span>ai-usage-techniques<small>Research snapshot · December 2026</small></div>
+<nav><a href="#readme">README</a><a href="#practices">My techniques</a><a href="#methods">Methods</a><a href="#initial">Initial findings</a><a href="#results">Experiments</a><a href="#catalogue">37 techniques</a><a href="#index">375 entries</a><a href="#data">Data &amp; checks</a></nav>
+</div></header>
+<main><article id="page"></article><footer><span>Rizwan Ahmed, ACCA · <a href="https://github.com/RZ-Logic/ai-usage-techniques">GitHub</a></span><a href="#readme">Return to README ↑</a></footer></main>
+<script>
+const pages=@@PAGES@@,topics=@@TOPICS@@,rows=@@ROWS@@,docs=@@DOCS@@;
+const page=document.getElementById('page');
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const related=@@RELATED@@;
+function personalLinks(topic) {
+ const choices=related[topic]||[];
+ if(!choices.length)return '';
+ const links=choices.map(x=>'<a href="'+esc(x.href)+'">'+esc(x.title)+'</a>').join(' · ');
+ const note=topic==='M1'?' Both workflows used teams. The Haiku comparison did not isolate replacing a model in just one role. <a href="#results/testing-the-workflow">N1–N3 results</a>':'';
+ return '<p class="personal"><strong>From my experiments</strong> · '+links+note+'</p>';
+}
+let savedPractices;
+function showPractices(section){
+ page.innerHTML=pages.practices;
+ const intro=page.querySelector('h1+p');
+ const contents=intro.nextElementSibling;
+ const legend=contents.nextElementSibling;
+ const stop=page.querySelector('#practices--what-i-would-stop-doing');
+ const groupHeads=[...page.querySelectorAll('h2')].filter(h=>h!==stop);
+ const items=[...page.querySelectorAll('h3')].map(h=>{
+   const group=groupHeads.filter(g=>g.compareDocumentPosition(h)&Node.DOCUMENT_POSITION_FOLLOWING).at(-1);
+   const d=h.nextElementSibling,summary=d.querySelector('summary'),badge=summary.querySelector('strong');
+   const state=badge.textContent;
+   const line=summary.textContent.slice(state.length).replace(/^\s*·\s*/,'');
+   const key=h.id.slice(11),label=h.textContent;
+   d.id=h.id;d.className='practice';d.dataset.state=state;
+   summary.innerHTML='<span class="practice-title">'+esc(label)+'</span><span class="finding">'+esc(line)+'</span><span class="decision">'+esc(state)+'</span>';
+   h.remove();
+   const body=[label,line,state,group.textContent,d.textContent].join(' ').toLowerCase().replace(/[–—-]/g,' ');
+   return {d,label,key,group,state,body};
+ });
+ const options=values=>['',...values].map(v=>'<option value="'+esc(v)+'">'+esc(v||'All')+'</option>').join('');
+ contents.innerHTML='<a href="#practices/what-i-would-stop-doing">What I would stop doing</a> · <button type="button" id="labels" aria-expanded="false" aria-controls="legend">How to read the labels</button>';
+ contents.className='jump-links';
+ legend.hidden=true;legend.id='legend';
+ contents.querySelector('button').onclick=e=>{
+    legend.hidden=!legend.hidden;e.currentTarget.setAttribute('aria-expanded',String(!legend.hidden));
+ };
+ legend.insertAdjacentHTML('afterend','<form id="practiceForm"><label>Search my techniques<input id="pquery" type="search" autocomplete="off" placeholder="Try Haiku, dates or regression"></label><label>Area<select id="pgroup">'+options(groupHeads.map(g=>g.textContent))+'</select></label><label>Finding or decision<select id="pstate">'+options([...new Set(items.map(i=>i.state))])+'</select></label></form><div id="practiceBar"><span id="pcount" role="status"></span><button id="pclear" hidden>Clear filters</button><button id="ptoggle">Expand all</button></div><p id="pempty" hidden>No matches. Try a shorter search or clear the filters.</p>');
+ const q=page.querySelector('#pquery'),g=page.querySelector('#pgroup'),s=page.querySelector('#pstate'),reset=page.querySelector('#pclear'),all=page.querySelector('#ptoggle');
+ const aliases={'regression':'revision','hallucination':'quote','hallucinations':'quote','roles':'role','rechecking':'recheck','recheck':'recheck','batching':'batch','specialists':'specialist','grading':'grader','timing':'effort'};
+ const visible=()=>items.filter(i=>!i.d.hidden);
+ function button(){
+    all.textContent=visible().every(i=>i.d.open)?'Collapse all':'Expand all';
+ }
+ function update(){
+    const words=q.value.toLowerCase().replace(/[–—-]/g,' ').trim().split(/\s+/).filter(Boolean);
+    for(const i of items)i.d.hidden=!!((g.value&&i.group.textContent!==g.value)||(s.value&&i.state!==s.value)||!words.every(w=>i.body.includes(w)||(aliases[w]&&i.body.includes(aliases[w]))));
+    const shown=visible();
+    for(const h of groupHeads)h.hidden=!shown.some(i=>i.group===h);
+    page.querySelector('#pcount').textContent=shown.length+' of '+items.length+' techniques';
+    reset.hidden=!(q.value||g.value||s.value);
+    all.hidden=!shown.length;
+    page.querySelector('#pempty').hidden=!!shown.length;
+    button();
+ }
+ reset.onclick=()=>{q.value=g.value=s.value='';update();q.focus()};
+ all.onclick=()=>{const opening=visible().some(i=>!i.d.open);visible().forEach(i=>i.d.open=opening);button()};
+ page.querySelector('#practiceForm').onsubmit=e=>e.preventDefault();
+ for(const input of [q,g,s])input.addEventListener('input',update);
+ for(const i of items)i.d.addEventListener('toggle',button);
+ const same=savedPractices&&savedPractices.hash===location.hash;
+ if(same){
+   q.value=savedPractices.query;g.value=savedPractices.group;s.value=savedPractices.state;
+   for(const i of items)i.d.open=savedPractices.open.includes(i.key);
+ }else if(section){
+   for(const i of items)i.d.open=i.key===section;
+ }
+ update();
+ if(same)window.scrollTo(0,savedPractices.scroll);
+ else if(section)document.getElementById('practices--'+section)?.scrollIntoView();
+ savedPractices=null;
+ page.onclick=e=>{
+    if(e.target.closest('a')&&page.classList.contains('practices'))savedPractices={hash:location.hash,query:q.value,group:g.value,state:s.value,scroll:window.scrollY,open:items.filter(i=>i.d.open).map(i=>i.key)};
+ };
+}
+
+const fields={benchmark_or_setting:'Setting',model:'Model',n_tasks:'Sample',outcome_measured:'Outcome',baseline_arm:'Baseline',baseline_success:'Baseline result',technique_arm:'Comparison',technique_success:'Comparison result',effect_points:'Effect',cost_multiple:'Cost',flags:'Flags',read_depth:'Read depth',consistency_check:'Consistency check',applicability_flag:'Applicability uncertainty',review_note:'Review note'};
+function renderLedger(topic,entry){
+ page.innerHTML='<h1>📚 Evidence index</h1><p>Each entry records a comparison or observation from the original research. <a href="#data/reading-the-ledger">Grading rules</a> · <a href="#data/consistency-checks">Consistency checks</a> · <a href="#data/source-checks-and-corrections">Source corrections</a> · <a href="#catalogue">Browse techniques</a></p><form><label>Search<input id="search" placeholder="Row ID, technique, model or study"></label><label>Technique<select id="topic"><option value="">All 37 topics</option>'+topics.map(t=>'<option value="'+t.id+'">'+t.id+' · '+esc(t.name)+'</option>').join('')+'</select></label><label>Evidence<select id="grade"><option value="">All entries</option><option value="direct">Direct for original setup</option><option value="A">A · Controlled</option><option value="O">O · Observational</option><option value="C">C · General claim</option><option value="missing">Proposal missing</option><option value="gradeOnly">Design grade only</option><option value="flagged">Grade only · original flags</option><option value="appOnly">Applicability only</option><option value="both">Design and applicability</option></select></label></form><div id="desc"></div><p id="num" aria-live="polite"></p><div id="entries"></div>';
+ const [q,t,g]=['search','topic','grade'].map(k=>document.getElementById(k));
+ t.value=topic||'';
+ function draw(){
+ const matchesGrade=x=>{
+   if(g.value==='direct')return [x.transfer_claude,x.transfer_codex].includes('direct');
+   if(g.value==='gradeOnly')return x.consistency_check==='Design grade only';
+   if(g.value==='flagged')return x.consistency_check==='Design grade only' && x.applicability_flag==='Individual field';
+   if(g.value==='appOnly')return x.consistency_check==='Applicability only';
+   if(g.value==='both')return x.consistency_check==='Design and applicability';
+   if(g.value==='missing')return x.consistency_check==='Proposal missing';
+   return !g.value||x.design_grade===g.value;
+ };
+ const data=rows.filter(x=>(!t.value||x.topic===t.value)&&matchesGrade(x)&&(!q.value||Object.values(x).join(' ').toLowerCase().includes(q.value.trim().toLowerCase())));
+ const curr=topics.find(x=>x.id===t.value);
+ document.getElementById('desc').innerHTML=curr?'<h2>'+esc(curr.id+' · '+curr.name)+'</h2><p>'+esc(curr.description)+'</p>'+personalLinks(curr.id):'';
+ document.getElementById('num').textContent=data.length+' of 375 external entries · Expand a row for the comparison and source.';
+ document.getElementById('entries').innerHTML=data.map(x=>'<details id="'+x.row_id.toLowerCase()+'"><summary><span>'+esc(x.row_id)+'</span>'+esc(x.technique)+'</summary><p>'+x.topic+' · Design '+x.design_grade+' · Claude — '+esc(x.transfer_claude)+' · Codex — '+esc(x.transfer_codex)+'</p><table><tbody>'+Object.entries(fields).filter(([k])=>x[k]).map(([k,l])=>'<tr><td>'+l+'</td><td>'+esc(x[k])+'</td></tr>').join('')+'</tbody></table><p>'+(x.url?'<a rel="noreferrer" target="_blank" href="'+esc(x.url)+'">'+esc(x.paper_id)+'</a>':esc(x.paper_id))+' · '+esc(x.figure_location)+'</p></details>').join('')||(curr?.entries===0?'<p>This topic was in the original plan. No ledger record was assigned to it.</p>':'<p>No matching records. Try a shorter search or clear a filter.</p>');
+ }
+ page.querySelector('form').addEventListener('submit',e=>e.preventDefault());[q,t,g].forEach(el=>el.addEventListener('input',draw));draw();
+ if(entry){const d=document.getElementById(entry);if(d){d.open=true;d.scrollIntoView()}}
+}
+let lastTopic=null;
+function catalogue(section){
+ const key=g=>g.toLowerCase().replaceAll(' ','-');
+ const listed=[...new DOMParser().parseFromString(pages.catalogue,'text/html').querySelectorAll('details a[href^="#index/"]')].map(a=>topics.find(t=>t.id===a.hash.split('/')[1]));
+ const ordered=[...new Set(listed.map(t=>t.example.section))];
+ const selected=ordered.find(g=>key(g)===section)||ordered[0];
+ page.innerHTML='<h1>🧭 What do you need help with?</h1><p class="intro">These 37 topics come from the original plan. Try the examples or follow the links to <a href="#practices">my experiments</a>. The counts cover external evidence.</p><form id="findForm"><label>Search all 37 techniques<input id="findText" type="search" placeholder="Try email, notes or formula" autocomplete="off"></label><label>Browse by task<select id="area">'+ordered.map(g=>'<option value="'+esc(g)+'">'+esc(g)+'</option>').join('')+'<option value="all">All 37 techniques</option></select></label></form><div id="catSummary"><span id="found" role="status"></span><button type="button" id="showAll">Show all 37</button></div><div id="catList"></div><p id="catFoot">These examples put the research into practice. The prompts are illustrations. Some techniques had mixed results or haven’t been tested directly. <a href="#readme/the-seven-practices-i-started-with">Seven original practices</a> · <a href="#initial">Initial findings</a> · <a href="#results">Experiments</a></p>';
+ const query=page.querySelector('#findText'),pick=page.querySelector('#area'),list=page.querySelector('#catList'),found=page.querySelector('#found'),show=page.querySelector('#showAll');
+ pick.value=selected;
+ const aliases={S1:'summary vague bullet points action items meetings',S2:'fake guesses guessing invent hallucination made up unknown sources evidence',S6:'email voice style robot robotic sounds tone reply message',V2:'biased reviewer agree proofreading proofread errors',C5:'memory long conversation forget forgets summary handoff context',S3:'holiday vacation flights travel',V1:'math spreadsheet excel data numbers calculations',V4:'challenge red team problems criticism',H2:'teaching learn writing',C8:'memory outdated forget',V7:'price cost risk',C6:'pdf sources research compare',O1:'agents research missed',V3:'second opinion research citations sources',M2:'reasoning effort speed',V8:'coding tests development tdd'};
+ const plural=n=>n===1?'entry':'entries';
+ aliases.M1='haiku sol roles n1 n2 n3 weaker cheaper workflow';
+ aliases.S2+=' dates event document extract extraction shipping delivery filings haiku sol n3';
+ aliases.V7+=' spot check double check passed approved reviewer audit haiku sol n3';
+ function refresh(){
+ const words=query.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+ const matches=listed.filter(t=>{
+   if(words.length===0)return pick.value==='all'||t.example.section===pick.value;
+   const haystack=[t.id,t.name,t.description,...Object.values(t.example),aliases[t.id]||''].join(' ').toLowerCase().replace(/[‘’]/g,"'");
+   return words.every(w=>haystack.includes(w.replace(/[‘’]/g,"'")));
+ });
+ found.textContent=words.length?matches.length+' of 37 techniques':pick.value==='all'?'All 37 techniques':pick.value===ordered[0]?'5 everyday problems':matches.length+' techniques · '+pick.value;
+ show.textContent=pick.value==='all'&&!words.length?'Back to the first five':'Show all 37';
+ list.innerHTML=matches.map((t,i)=>{
+  const e=t.example;
+  return '<details data-id="'+t.id+'" '+(i===0?'open':'')+'><summary>'+esc(e.problem)+'</summary>'+
+    (e.action?'<p>'+esc(e.action)+'</p>':'')+
+    (e.prompt?'<div class="example"><p>'+esc(e.prompt)+'</p><button type="button" aria-live="polite">Copy prompt</button></div>':'')+
+    '<p><strong>Check</strong> · '+esc(e.check)+'</p><p class="record">'+(t.entries?'<a href="#index/'+t.id+'">See '+t.entries+' external '+plural(t.entries)+'</a>':'<a href="#index/'+t.id+'">No research entries for this topic</a>')+' · '+esc(t.id+' · '+t.name)+(t.current?' · Used before the study':'')+
+    (t.id==='S2'?' · <a href="#methods/document-extraction">Delivery date example</a>':t.id==='V7'?' · <a href="#results/spot-check">What the spot check caught</a>' : '')+'</p>'+personalLinks(t.id)+'</details>';
+ }).join('')||'<p class="empty">No matches. Try fewer words or choose a task above.</p>';
+ }
+ list.addEventListener('click', async event=>{
+   const b=event.target.closest('button');
+   if(!b)return;
+   const node=b.previousElementSibling;
+   const select=()=>{let r=document.createRange();r.selectNodeContents(node);const s=window.getSelection();s.removeAllRanges();s.addRange(r)};
+   try {await navigator.clipboard.writeText(node.textContent);b.textContent='Copied'}
+   catch(error){select();if(document.execCommand('copy')){b.textContent='Copied';window.getSelection().removeAllRanges()}else{b.textContent='Text selected · use Copy'}}
+   setTimeout(()=>{b.textContent='Copy prompt'},2500);
+ });
+ query.addEventListener('input',()=>{pick.value=query.value.trim()?'all':selected;refresh()});
+ pick.addEventListener('change',()=>{query.value='';refresh()});
+ show.addEventListener('click',()=>{pick.value=pick.value==='all'&&!query.value.trim()?ordered[0]:'all';query.value='';refresh()});
+ page.querySelector('form').onsubmit=e=>e.preventDefault();
+ if(lastTopic&&lastTopic.hash===location.hash){
+   pick.value=lastTopic.pick;query.value=lastTopic.text;refresh();
+   list.querySelectorAll('details').forEach(d=>{d.open=lastTopic.open.includes(d.dataset.id)});
+   window.scrollTo(0,lastTopic.position);
+ }else refresh();
+ lastTopic=null;
+ list.addEventListener('click',e=>{
+    if(e.target.closest('a'))lastTopic={hash:location.hash,position:window.scrollY,pick:pick.value,text:query.value,open:[...list.querySelectorAll('details[open]')].map(d=>d.dataset.id)};
+ });
+}
+function navigate(){
+ const [p,...args]=(location.hash.slice(1)||'readme').split('/');
+ if(p==='readme'&&args[0]==='haiku-vs-sol')args[0]='can-a-cheaper-model-keep-up-with-a-stronger-one';
+ const view=Object.hasOwn(pages,p)||p==='index'||p==='file'?p:'readme';
+ window.scrollTo(0,0);page.className=view;page.onclick=null;
+ document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+(view==='file'?'data':view))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(view==='index')renderLedger(...args);
+ else if(view==='catalogue')catalogue(args[0]);
+ else if(view==='practices')showPractices(args[0]);
+ else if(view==='file'){
+ const f=args.join('/');const val=f==='data/ledger.json'?JSON.stringify(rows,null,2):Object.hasOwn(docs,f)?docs[f]:'';
+ const back=f==='LICENSE'?'<a href="#readme">Return to README</a>':'<a href="#data">Return to data and checks</a>';
+ page.innerHTML='<h1>'+esc(f)+'</h1><p>'+back+'</p><pre>'+esc(val)+'</pre>';
+ }else{
+ page.innerHTML=pages[view];if(args.length)document.getElementById(view+'--'+args[0])?.scrollIntoView();
+ }
+ document.title=(page.querySelector('h1')?.innerText||'Overview')+' · AI Usage Techniques Research';
+}
+addEventListener('hashchange',navigate);
+document.addEventListener('click',e=>{let a=e.target.closest('a');if(a&&a.hash&&a.hash===location.hash){e.preventDefault();navigate()}});
+navigate();
+</script></body></html>

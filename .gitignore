@@ -1,6 +1,9 @@
 # Local archives
 *.zip
 
+# Generated GitHub Pages files
+/_site/
+
 # Python
 __pycache__/
 *.py[cod]
