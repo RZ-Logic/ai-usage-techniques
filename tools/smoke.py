@@ -24,7 +24,8 @@ def check_guide(page, url):
             expect(page.locator(".badges img")).to_have_count(11)
         elif view == "data":
             page.locator('a[href="#file/verify.py"]').first.click()
-            expect(page.locator("pre")).to_contain_text("def main()")
+            expect(page.locator("#page.file h1")).to_have_text("verify.py")
+            expect(page.locator("#page.file pre")).to_contain_text("def main()")
         elif view == "index":
             expect(page.locator("#entries details")).to_have_count(375)
             page.locator("#grade").select_option("direct")
