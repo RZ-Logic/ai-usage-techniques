@@ -2,7 +2,11 @@
 
 [README](README.md) · [My techniques](PRACTICES.md) · [Methods](METHODS.md) · [Initial findings](INITIAL.md) · [Experiments](RESULTS.md) · [37 techniques](CATALOGUE.md) · **375 entries** · [Data & checks](DATA.md)
 
-Use your browser’s Find command to search the 375 entries by ID, model or technique. Each ID links to the comparison, result, study reference and applicability ratings. [Grading rules](DATA.md#reading-the-ledger) · [Source checks and corrections](DATA.md#source-checks-and-corrections) · [Downloadable data](data/ledger.json)
+<!-- github-navigation -->
+[**Search all 375 evidence entries ↗**](https://rz-logic.github.io/ai-usage-techniques/#index) · Filter by topic, model or evidence grade in the interactive guide.
+<!-- /github-navigation -->
+
+Choose a category, then select the entry count under a topic to expand its table. Use your browser’s Find command within an open table. Each ID links to the comparison, result, study reference and applicability ratings. [Grading rules](DATA.md#reading-the-ledger) · [Source checks and corrections](DATA.md#source-checks-and-corrections) · [Downloadable data](data/ledger.json)
 
 **Consistency check** distinguishes design-grade proposals, applicability proposals and entries with both or neither. **Applicability uncertainty** marks the cases flagged during grading. Only one of the 11 direct entries had an applicability proposal. [Review coverage and gaps](DATA.md#consistency-checks) · [Blind regrade](DATA.md#reading-the-ledger)
 
@@ -12,13 +16,21 @@ Use your browser’s Find command to search the 375 entries by ID, model or tech
 
 ### T1 · Predict whether the task will pass
 
+<details open>
+<summary><strong>3 entries</strong> · Techniques and models</summary>
+
 | Record | Technique | Model |
 | --- | --- | --- |
 | [C3a-FP-01](evidence/T1.md#c3a-fp-01) | task-level budget allocation using a difficulty prior (Budgeted Thompson Sampling) | Qwen3.6-35B-A3B (acting model) |
 | [C3a-FP-02](evidence/T1.md#c3a-fp-02) | run-level early abort with a trajectory failure monitor (Automata, k=5) | Laguna-XS.2 (acting model); allocation prior transferred from Qwen3.6-35B-A3B runs |
 | [C3a-FP-03](evidence/T1.md#c3a-fp-03) | run-blind task-difficulty predictor (oracle mean pass rate per task) as a failure predictor | Llama-3 8B to 405B (3 models) |
 
+</details>
+
 ### T2 · Decide what to delegate
+
+<details>
+<summary><strong>14 entries</strong> · Techniques and models</summary>
 
 | Record | Technique | Model |
 | --- | --- | --- |
@@ -37,9 +49,14 @@ Use your browser’s Find command to search the 375 entries by ID, model or tech
 | [C3a-LR-01](evidence/T2.md#c3a-lr-01) | better retrieval component (domain embedding model) in a legal RAG pipeline | GPT-5.2 (generator and judge, high reasoning for judging) |
 | [C3a-MG-01](evidence/T2.md#c3a-mg-01) | commercial retrieval-augmented legal research tool (Lexis+ AI) instead of a closed-book general model | GPT-4 turbo (2024-04-09); Lexis+ AI (model not disclosed) |
 
+</details>
+
 ## Instructions and scope
 
 ### S1 · Define completion
+
+<details>
+<summary><strong>40 entries</strong> · Techniques and models</summary>
 
 | Record | Technique | Model |
 | --- | --- | --- |
@@ -84,7 +101,12 @@ Use your browser’s Find command to search the 375 entries by ID, model or tech
 | [C1c-GB-03](evidence/S1.md#c1c-gb-03) | accuracy prompt: summarization request plus 'do not introduce any inaccuracies when summarizing' | ChatGPT-4o (UI) (DeepSeek and LLaMA 3.3 70B in other\_arms) |
 | [C1c-PD-01](evidence/S1.md#c1c-pd-01) | identical rule block placed in the user turn (system prompt left empty) instead of the system prompt | Claude Sonnet 5 (claude-sonnet-5); Claude Haiku 4.5, Gemini 3.5 Flash, Qwen 27B and 35B in other\_arms |
 
+</details>
+
 ### S2 · Mark missing inputs
+
+<details>
+<summary><strong>8 entries</strong> · Techniques and models</summary>
 
 | Record | Technique | Model |
 | --- | --- | --- |
@@ -97,7 +119,12 @@ Use your browser’s Find command to search the 375 entries by ID, model or tech
 | [C1c-IC-03](evidence/S2.md#c1c-ic-03) | Explicit IDK prompting: model told to respond 'I don't know' when it is uncertain about its answer | GPT-5 mini (Gemini-3.1-Flash-Lite and Llama in other\_arms) |
 | [C1c-FD-01](evidence/S2.md#c1c-fd-01) | one system-prompt line appended to the research-assistant prompt: 'Search for the strongest evidence on both sides, including evidence against the user's stated view, before concluding.' | pooled across Claude Sonnet 5, GPT-5.6 Terra, Gemini 3.6 Flash, GLM-5.2 |
 
+</details>
+
 ### S3 · Ask questions before starting
+
+<details>
+<summary><strong>5 entries</strong> · Techniques and models</summary>
 
 | Record | Technique | Model |
 | --- | --- | --- |
@@ -107,7 +134,12 @@ Use your browser’s Find command to search the 375 entries by ID, model or tech
 | [C1a-CT-02](evidence/S3.md#c1a-ct-02) | CONTRA selective clarification (discover candidate questions, keep only those whose two plausible answers change program behaviour on shared inputs) | Gemini 3.1 Pro |
 | [C1a-CT-03](evidence/S3.md#c1a-ct-03) | CONTRA selective clarification vs the Claude Code harness's own clarification behaviour | Qwen3.8-27B in all three arms |
 
+</details>
+
 ### S4 · Review a plan
+
+<details>
+<summary><strong>6 entries</strong> · Techniques and models</summary>
 
 | Record | Technique | Model |
 | --- | --- | --- |
@@ -118,7 +150,12 @@ Use your browser’s Find command to search the 375 entries by ID, model or tech
 | [C1a-PL-01](evidence/S4.md#c1a-pl-01) | planner decomposes the workflow into a dependency graph of sub-tasks dispatched to specialised executors | Claude Opus 4.6 |
 | [C1a-EA-03](evidence/S4.md#c1a-ea-03) | decompose the task into a two-stage pipeline (detect errors, then characterize them) with the same expert prompt content | Claude Sonnet 4.6 |
 
+</details>
+
 ### S5 · Limit instruction length
+
+<details>
+<summary><strong>3 entries</strong> · Techniques and models</summary>
 
 | Record | Technique | Model |
 | --- | --- | --- |
@@ -126,23 +163,38 @@ Use your browser’s Find command to search the 375 entries by ID, model or tech
 | [A2-025](evidence/S5.md#a2-025) | nonaccountant verification loop (prompt grown to 4,932 words) | GPT-4o, Claude Sonnet 4.6, Gemini 2.5 Pro via APIs; Claude Sonnet 4.6 reported best; token cost column is Claude's |
 | [C1a-GO-02](evidence/S5.md#c1a-go-02) | hand-engineered QA prompt with conventional extraction and short-answer instructions | Qwen3.8-27B (open weight) |
 
+</details>
+
 ### S6 · Give output examples
+
+<details>
+<summary><strong>2 entries</strong> · Techniques and models</summary>
 
 | Record | Technique | Model |
 | --- | --- | --- |
 | [C1a-RE-01](evidence/S6.md#c1a-re-01) | describe the task as rules instead of showing examples | GPT-5.4 (reference model, excluded from the paper's statistics) |
 | [C1a-RE-02](evidence/S6.md#c1a-re-02) | add examples on top of a rule description | open-weight instruction-tuned models (Gemma 3 12B and 27B, OLMo 3 7B and 3.1 32B, Qwen2.5 32B, Qwen3 8B and 14B), mean |
 
+</details>
+
 ### S7 · Keep a written specification
+
+<details>
+<summary><strong>2 entries</strong> · Techniques and models</summary>
 
 | Record | Technique | Model |
 | --- | --- | --- |
 | [A1-SM-01](evidence/S7.md#a1-sm-01) | spec-driven development | Unspecified |
 | [C1a-SP-03](evidence/S7.md#c1a-sp-03) | external project-state layer (ProjectGuard): maintained design, decision and repository-structure records injected as a project brief before each coding turn or restart | Claude model behind Claude Code (version not recorded) |
 
+</details>
+
 ## Context and tools
 
 ### C1 · Write rules from observed mistakes
+
+<details>
+<summary><strong>19 entries</strong> · Techniques and models</summary>
 
 | Record | Technique | Model |
 | --- | --- | --- |
@@ -166,7 +218,12 @@ Use your browser’s Find command to search the 375 entries by ID, model or tech
 | [C1b-GB-03](evidence/C1.md#c1b-gb-03) | keeping the negative constraint rule 'do not refactor unrelated code' in an 18-rule file (per-rule ablation) | Claude Opus 4.6 |
 | [C1b-GB-04](evidence/C1.md#c1b-gb-04) | state-dependent tool and process rules (10 rules, e.g. if tests fail, investigate the root cause) | Claude Opus 4.6 |
 
+</details>
+
 ### C2 · Curate skills and tools
+
+<details>
+<summary><strong>28 entries</strong> · Techniques and models</summary>
 
 | Record | Technique | Model |
 | --- | --- | --- |
@@ -199,7 +256,12 @@ Use your browser’s Find command to search the 375 entries by ID, model or tech
 | [C1b-SO-03](evidence/C2.md#c1b-so-03) | human-written skill (no optimization) | GPT-5.5 |
 | [C3a-OA-03](evidence/C2.md#c3a-oa-03) | vendor's domain skills exposed as tools (model decides whether to call and which skill to load) | Claude Opus 5.5 (answerer); Claude Sonnet 5.5 (grader) |
 
+</details>
+
 ### C3 · Validate generated instructions
+
+<details>
+<summary><strong>11 entries</strong> · Techniques and models</summary>
 
 | Record | Technique | Model |
 | --- | --- | --- |
@@ -215,14 +277,24 @@ Use your browser’s Find command to search the 375 entries by ID, model or tech
 | [C1b-DS-03](evidence/C3.md#c1b-ds-03) | user-message directive that the task overrides the skill when they conflict | 9 configs: GPT-4o-mini, GPT-4o, o3-mini, Gemini 2.5 Flash (thinking off and on), Gemini 2.5 Pro, Claude Haiku 4.5, Claude Sonnet 4 (thinking off and on) |
 | [C1b-OT-02](evidence/C3.md#c1b-ot-02) | one merged skill file written step by step by Claude Opus 5.5 from two same-job skills | reader GPT-4.1 (also six other readers); merger Claude Opus 5.5 |
 
+</details>
+
 ### C4 · Choose what loads automatically
+
+<details>
+<summary><strong>2 entries</strong> · Techniques and models</summary>
 
 | Record | Technique | Model |
 | --- | --- | --- |
 | [A1-VC-01](evidence/C4.md#a1-vc-01) | compressed 8KB docs index in AGENTS.md | not named on page |
 | [C1b-SE-02](evidence/C4.md#c1b-se-02) | on-demand Skill loading (name and description in prompt, body read only if the agent decides) | Claude Sonnet 4.5 (also Qwen 3.5-9B, Qwen 3.5-27B, Devstral-Small-2507) |
 
+</details>
+
 ### C5 · Start a fresh session with a handoff
+
+<details>
+<summary><strong>8 entries</strong> · Techniques and models</summary>
 
 | Record | Technique | Model |
 | --- | --- | --- |
@@ -235,13 +307,23 @@ Use your browser’s Find command to search the 375 entries by ID, model or tech
 | [C1b-CR-03](evidence/C5.md#c1b-cr-03) | lower compaction threshold (more frequent summarization) | Qwen3.5-397B-A17B |
 | [C1b-MC-04](evidence/C5.md#c1b-mc-04) | later position of a generated function within one session (session length) | Claude Sonnet 4.6 (primary pool); Opus 4.6 cross-model check; Opus 4.7 descriptive only |
 
+</details>
+
 ### C6 · Separate working contexts
+
+<details>
+<summary><strong>1 entry</strong> · Technique and model</summary>
 
 | Record | Technique | Model |
 | --- | --- | --- |
 | [C1b-CR-02](evidence/C6.md#c1b-cr-02) | context isolation: main agent calls sub-agents through a tool; sub-agents return only summarized outcomes (FoldAgent schema) | Qwen3.5-397B-A17B |
 
+</details>
+
 ### C7 · Limit the available tools
+
+<details>
+<summary><strong>4 entries</strong> · Techniques and models</summary>
 
 | Record | Technique | Model |
 | --- | --- | --- |
@@ -250,7 +332,12 @@ Use your browser’s Find command to search the 375 entries by ID, model or tech
 | [C1b-OW-01](evidence/C7.md#c1b-ow-01) | exposing all 158 MCP tools at every step (no retrieval filtering of tools) | Gemini 2.5 Pro |
 | [C1b-OW-02](evidence/C7.md#c1b-ow-02) | adding MCP tools to a GUI-only computer-use agent | Claude 4 Sonnet |
 
+</details>
+
 ### C8 · Maintain persistent instructions
+
+<details>
+<summary><strong>9 entries</strong> · Techniques and models</summary>
 
 | Record | Technique | Model |
 | --- | --- | --- |
@@ -264,9 +351,14 @@ Use your browser’s Find command to search the 375 entries by ID, model or tech
 | [C1b-SU-01](evidence/C8.md#c1b-su-01) | bounded self-maintained notes memory (300 characters) in place of the full conversation history | gpt-5.4 |
 | [C1b-SU-02](evidence/C8.md#c1b-su-02) | larger memory budget (about 7,150 characters, constant ratio to history) | gpt-4.1-mini |
 
+</details>
+
 ## Verification
 
 ### V1 · Keep an independent acceptance check
+
+<details>
+<summary><strong>7 entries</strong> · Techniques and models</summary>
 
 | Record | Technique | Model |
 | --- | --- | --- |
@@ -278,7 +370,12 @@ Use your browser’s Find command to search the 375 entries by ID, model or tech
 | [C2a-IB-02](evidence/V1.md#c2a-ib-02) | strict prompt guidance (prioritise the specification, never modify tests, stop and report flawed tests) | GPT-5 |
 | [C2a-EG-01](evidence/V1.md#c2a-eg-01) | LLM judge (GPT-5) reading the final solution to flag reward hacking | agents: GPT-5 in Codex, Claude Sonnet 4 in Claude Code, Gemini 2.5 Pro in Gemini CLI; judge GPT-5 |
 
+</details>
+
 ### V2 · Review in a fresh context
+
+<details>
+<summary><strong>32 entries</strong> · Techniques and models</summary>
 
 | Record | Technique | Model |
 | --- | --- | --- |
@@ -315,7 +412,12 @@ Use your browser’s Find command to search the 375 entries by ID, model or tech
 | [C2a-SN-01](evidence/V2.md#c2a-sn-01) | cross-model reviewer given agentic repository access (Codex CLI) instead of a bare chat critique | author Claude Opus 4.6; reviewer GPT-5.4 |
 | [C2a-SN-02](evidence/V2.md#c2a-sn-02) | self-review: the author model critiques its own fix, then revises on a fresh repo copy | Claude Opus 4.6 |
 
+</details>
+
 ### V3 · Use a second model family
+
+<details>
+<summary><strong>12 entries</strong> · Techniques and models</summary>
 
 | Record | Technique | Model |
 | --- | --- | --- |
@@ -332,7 +434,12 @@ Use your browser’s Find command to search the 375 entries by ID, model or tech
 | [C2a-FE-03](evidence/V3.md#c2a-fe-03) | cross-family check of published refactoring plans (stop or pass each plan) | Claude Opus 5.5 (max) vs GPT-6.1 Sol (xhigh) |
 | [C2a-JM-01](evidence/V3.md#c2a-jm-01) | pairing one Codex reviewer with one fresh Claude Opus 5.5 reviewer (cross-family pair, blind to each other) | Claude Opus 5.5 (session default effort, medium) vs OpenAI Codex CLI at high effort (model version not named in what I read) |
 
+</details>
+
 ### V4 · Assign a red team
+
+<details>
+<summary><strong>4 entries</strong> · Techniques and models</summary>
 
 | Record | Technique | Model |
 | --- | --- | --- |
@@ -341,7 +448,12 @@ Use your browser’s Find command to search the 375 entries by ID, model or tech
 | [C1c-ADT-02](evidence/V4.md#c1c-adt-02) | system prompt instructing the model to answer without being sycophantic, applied to I-perspective inputs | GPT-4o, GPT-5, Claude Sonnet 4.5 (pooled in the GLM; model entered as a covariate) |
 | [C2a-AR-01](evidence/V4.md#c2a-ar-01) | adversarial review skill: reviewer sub-agent reviews the plan and then the diff, a fresh critic sub-agent audits the review until they agree, main agent edits between rounds (max 2 outer, 5 inner rounds) | Claude Sonnet 4.5 (claude-sonnet-4-5-20250929), medium reasoning, for main agent and all sub-agents |
 
+</details>
+
 ### V5 · Blind the comparison
+
+<details>
+<summary><strong>12 entries</strong> · Techniques and models</summary>
 
 | Record | Technique | Model |
 | --- | --- | --- |
@@ -358,14 +470,24 @@ Use your browser’s Find command to search the 375 entries by ID, model or tech
 | [C2b-PO-02](evidence/V5.md#c2b-po-02) | rubric scoring of long-form stories by GPT-5.4 repeated three times (identical inputs) | GPT-5.4 (medium reasoning) |
 | [C2b-PO-03](evidence/V5.md#c2b-po-03) | replace the pairwise judge with one from another provider (Claude Sonnet 5), holding prompts, generations, rubrics and scoring code fixed | judges Gemini 3 Flash and Claude Sonnet 5 |
 
+</details>
+
 ### V6 · Repeat the task
+
+<details>
+<summary><strong>2 entries</strong> · Techniques and models</summary>
 
 | Record | Technique | Model |
 | --- | --- | --- |
 | [C2a-RN-01](evidence/V6.md#c2a-rn-01) | ten independent reruns per task with pooled pass@1, pass@k and pass^k (vs a single run) | Devstral-2-123B (row figures), DeepSWE-preview, Qwen3-32B (open weight) |
 | [C2a-RC-01](evidence/V6.md#c2a-rc-01) | five repeated runs per problem (vs one) to narrow the score interval | 16 API models incl. Claude Sonnet 4.5, Claude Haiku 4.5, GPT-4.1, o4-mini, Gemini 3.1 Pro, DeepSeek-V3.2 |
 
+</details>
+
 ### V7 · Target human review by consequence
+
+<details>
+<summary><strong>22 entries</strong> · Techniques and models</summary>
 
 | Record | Technique | Model |
 | --- | --- | --- |
@@ -392,7 +514,12 @@ Use your browser’s Find command to search the 375 entries by ID, model or tech
 | [C3a-PE-01](evidence/V7.md#c3a-pe-01) | LLM edits a scientific abstract with a rubric of the target linguistic properties in the prompt | gpt-5.4-2026-03-05, claude-opus-4-6, gemini-3.1-pro (pooled; per-model results said to follow the same trend) |
 | [C3a-PE-02](evidence/V7.md#c3a-pe-02) | LLM rubric-guided editing applied to abstracts by starting quality | gpt-5.4-2026-03-05, claude-opus-4-6, gemini-3.1-pro (pooled) |
 
+</details>
+
 ### V8 · Test a test-first instruction
+
+<details>
+<summary><strong>4 entries</strong> · Techniques and models</summary>
 
 | Record | Technique | Model |
 | --- | --- | --- |
@@ -401,9 +528,14 @@ Use your browser’s Find command to search the 375 entries by ID, model or tech
 | [C2a-SM-01](evidence/V8.md#c2a-sm-01) | test-driven prompt: ask the agent to think about what tests would verify the implementation | GLM-4.6 (open weight) |
 | [C2a-AT-01](evidence/V8.md#c2a-at-01) | prompt instruction to write at least one new runnable test file | GPT-5.2 |
 
+</details>
+
 ## Coordination
 
 ### O1 · Divide search and review into specialties
+
+<details>
+<summary><strong>21 entries</strong> · Techniques and models</summary>
 
 | Record | Technique | Model |
 | --- | --- | --- |
@@ -429,7 +561,12 @@ Use your browser’s Find command to search the 375 entries by ID, model or tech
 | [C2b-VA-02](evidence/O1.md#c2b-va-02) | lead agent with subagents plus delegation instruction, max effort | Claude Opus 5.5, max effort |
 | [C2b-VA-03](evidence/O1.md#c2b-va-03) | lead agent with subagents (multi\_agent mode on) plus delegation instruction | GPT 6 Sol, reasoning.effort medium |
 
+</details>
+
 ### O2 · Let agents coordinate directly
+
+<details>
+<summary><strong>4 entries</strong> · Techniques and models</summary>
 
 | Record | Technique | Model |
 | --- | --- | --- |
@@ -438,7 +575,12 @@ Use your browser’s Find command to search the 375 entries by ID, model or tech
 | [C2b-CT-01](evidence/O2.md#c2b-ct-01) | two agents of the same model each holding half of the instance, exchanging messages until one terminates (peer messaging, split private views) | 11 models pooled: gpt-5, Claude Sonnet 4.5, DeepSeek-V4-Pro, Llama-4-Maverick, gpt-4.1-mini, gpt-4o-mini, gpt-5-nano, Phi-4, Gemini-2.5-Flash-Lite, Qwen3-8B, gpt-4.1-nano |
 | [C2b-CT-02](evidence/O2.md#c2b-ct-02) | system-prompt clauses requiring each agent to cite its source (grounding), query the partner, write an integrated combined state, and re-derive before accepting (all four stages) | not stated in the excerpt read for Table 11 (pooled) |
 
+</details>
+
 ### O3 · Add checkpoints to long runs
+
+<details>
+<summary><strong>3 entries</strong> · Techniques and models</summary>
 
 | Record | Technique | Model |
 | --- | --- | --- |
@@ -446,7 +588,12 @@ Use your browser’s Find command to search the 375 entries by ID, model or tech
 | [C2b-LS-01](evidence/O3.md#c2b-ls-01) | use the agent's own verbal confidence (0 to 100, elicited each step) at 50% of trajectory progress to predict failure, as a trigger for early intervention | five open-weight models incl. Qwen3.5-27B, Qwen3.5-122B-A10B, GLM-4.7, DeepSeek-V3.2, Kimi K2.6 |
 | [C2b-AS-02](evidence/O3.md#c2b-as-02) | structured review gates at three commitment boundaries (subagent self-check, board audit that can reopen search, commit gate before the final answer) | Qwen 3.5-27B |
 
+</details>
+
 ### O4 · Run independent sessions in parallel
+
+<details>
+<summary><strong>4 entries</strong> · Techniques and models</summary>
 
 | Record | Technique | Model |
 | --- | --- | --- |
@@ -455,9 +602,14 @@ Use your browser’s Find command to search the 375 entries by ID, model or tech
 | [C2b-EM-02](evidence/O4.md#c2b-em-02) | PR authored with AI (created-by-ai label) | Cursor and Claude Code |
 | [C2b-CS-01](evidence/O4.md#c2b-cs-01) | firm adoption of AI coding agents (Cursor Agent, Claude Code, Devin, Copilot Agent and others), on top of assistants | tools detected by PR labels and bot accounts; models not identified |
 
+</details>
+
 ## Model and effort
 
 ### M1 · Choose a model for each role
+
+<details>
+<summary><strong>6 entries</strong> · Techniques and models</summary>
 
 | Record | Technique | Model |
 | --- | --- | --- |
@@ -468,7 +620,12 @@ Use your browser’s Find command to search the 375 entries by ID, model or tech
 | [A1-HD-03](evidence/M1.md#a1-hd-03) | harness components (context management, planning, action space) | Nemotron-3 30B, 120B, 550B; Mistral-Medium-3.5-128B |
 | [C2b-SB-04](evidence/M1.md#c2b-sb-04) | replace one frontier generator with a weaker cheaper model (Claude Haiku) in a judge-selected team | Claude Opus, Gemini 2.5 Pro, Claude Haiku (versions not given in excerpt) |
 
+</details>
+
 ### M2 · Choose effort by task
+
+<details>
+<summary><strong>10 entries</strong> · Techniques and models</summary>
 
 | Record | Technique | Model |
 | --- | --- | --- |
@@ -483,7 +640,12 @@ Use your browser’s Find command to search the 375 entries by ID, model or tech
 | [C1d-PW-01](evidence/M2.md#c1d-pw-01) | explicit effort level high instead of low in Claude Code (static setting fixed before the task) | Claude Opus 5 |
 | [C1d-PW-02](evidence/M2.md#c1d-pw-02) | explicit effort level high instead of low in Claude Code (static setting fixed before the task) | Claude Sonnet 5 |
 
+</details>
+
 ### M3 · Improve a prompt against an evaluation
+
+<details>
+<summary><strong>7 entries</strong> · Techniques and models</summary>
 
 | Record | Technique | Model |
 | --- | --- | --- |
@@ -495,7 +657,12 @@ Use your browser’s Find command to search the 375 entries by ID, model or tech
 | [C1b-SO-01](evidence/M3.md#c1b-so-01) | skill document trained by SkillOpt (rollouts, reflection, bounded edits, validation gate) | GPT-5.5 |
 | [C1b-SO-02](evidence/M3.md#c1b-so-02) | SkillOpt-trained skill | GPT-5.5 (not a Claude model) |
 
+</details>
+
 ### M4 · Select from multiple candidates
+
+<details>
+<summary><strong>21 entries</strong> · Techniques and models</summary>
 
 | Record | Technique | Model |
 | --- | --- | --- |
@@ -521,9 +688,14 @@ Use your browser’s Find command to search the 375 entries by ID, model or tech
 | [C2b-SB-03](evidence/M4.md#c2b-sb-03) | best-of-3 samples of the same model (Opus x3) with the judge-panel selector | Claude Opus x3; judges Claude Sonnet, GPT-5-mini, DeepSeek-V3p2 |
 | [C2b-MB-03](evidence/M4.md#c2b-mb-03) | sample the single agent three times and flag a requirement if any draw flags it | Claude Haiku 5.5 |
 
+</details>
+
 ## Learning and judgment
 
 ### H1 · Retain planning decisions
+
+<details>
+<summary><strong>6 entries</strong> · Techniques and models</summary>
 
 | Record | Technique | Model |
 | --- | --- | --- |
@@ -534,7 +706,12 @@ Use your browser’s Find command to search the 375 entries by ID, model or tech
 | [C3b-PD-03](evidence/H1.md#c3b-pd-03) | AI-assisted patent drafting, effect by lawyer seniority | custom AI patent drafting assistant (model not identified) |
 | [C3b-PE-01](evidence/H1.md#c3b-pe-01) | user-involved planning (user edits the LLM agent's step plan) before agent execution | GPT-3.5-turbo (LangChain plan-and-execute agent) |
 
+</details>
+
 ### H2 · Practise without assistance
+
+<details>
+<summary><strong>21 entries</strong> · Techniques and models</summary>
 
 | Record | Technique | Model |
 | --- | --- | --- |
@@ -560,11 +737,21 @@ Use your browser’s Find command to search the 375 entries by ID, model or tech
 | [C3b-BU-01](evidence/H2.md#c3b-bu-01) | three months of routine exposure to AI polyp detection (CADe) in a centre's colonoscopy practice | computer-aided polyp detection (not a generative model; system not named in the summary read) |
 | [C3b-PS-01](evidence/H2.md#c3b-ps-01) | a period of CADe use, then removal (three phases per endoscopist, fixed order) | GI Genius CADe software v2 (non-generative) |
 
+</details>
+
 ### H3 · Maintain a personal failure log
+
+<details>
+<summary><strong>0 entries</strong> · Coverage note</summary>
 
 No primary entries in this category.
 
+</details>
+
 ### H4 · Measure on your own tasks
+
+<details>
+<summary><strong>12 entries</strong> · Techniques and models</summary>
 
 | Record | Technique | Model |
 | --- | --- | --- |
@@ -580,3 +767,5 @@ No primary entries in this category.
 | [C3b-PD-02](evidence/H4.md#c3b-pd-02) | lawyers' self-reported speed gain from AI access compared with measured time on task | custom AI patent drafting assistant (model not identified) |
 | [C3b-EC-01](evidence/H4.md#c3b-ec-01) | AI-generated analytical deck (ChatGPT Deep Research) plus human remediation to professional standard | ChatGPT GPT-5 with Deep Research (January 2026) |
 | [C3b-WU-02](evidence/H4.md#c3b-wu-02) | predicting a person's unassisted performance from their AI-assisted performance | simulated AI assistant |
+
+</details>

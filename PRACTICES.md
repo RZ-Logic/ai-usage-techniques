@@ -2,6 +2,10 @@
 
 [README](README.md) · **My techniques** · [Methods](METHODS.md) · [Initial findings](INITIAL.md) · [Experiments](RESULTS.md) · [37 techniques](CATALOGUE.md) · [375 entries](EVIDENCE.md) · [Data & checks](DATA.md)
 
+<!-- github-navigation -->
+[**Search and filter all 18 techniques ↗**](https://rz-logic.github.io/ai-usage-techniques/#practices) · Choose an area or finding in the interactive guide, or expand a result below.
+<!-- /github-navigation -->
+
 These 18 entries cover decisions I made, comparisons I ran and mistakes that changed how I work. Several draw on the same experiment. They overlap with the [37 topics in my research plan](CATALOGUE.md). The [375 external evidence entries](EVIDENCE.md) are counted separately.
 
 [Review coverage](#review-coverage) · [Checking a result](#checking-a-result) · [Research and documents](#research-and-documents) · [Models and effort](#models-and-effort) · [Testing the checks](#testing-the-checks) · [What I would stop doing](#what-i-would-stop-doing)

@@ -1,3 +1,9 @@
+<!-- github-navigation -->
+<p align="center">
+  <a href="https://rz-logic.github.io/ai-usage-techniques/"><strong>🌐 Open the interactive guide ↗</strong></a> &nbsp;·&nbsp; <a href="https://rz-logic.github.io/ai-usage-techniques/#practices">My techniques</a> &nbsp;·&nbsp; <a href="https://rz-logic.github.io/ai-usage-techniques/#catalogue">37 techniques</a> &nbsp;·&nbsp; <a href="https://rz-logic.github.io/ai-usage-techniques/#index">375 entries</a>
+</p>
+<!-- /github-navigation -->
+
 <p align="center">
   <img src="assets/using-ai-well.png" alt="Using AI Well — Research, writing, analysis, and code" width="100%"/>
 </p>
@@ -40,9 +46,23 @@
 
 ## 🔬 Techniques from my experiments
 
-**An independent review found problems my first team missed.** Across six repository reviews, one Codex read added an estimated **28.67 medium-or-higher findings per job** beyond a Claude review round. Some counts came from sampling, and the scoring procedure changed after the pilot. [How I estimated the gain](RESULTS.md#paired-reviews)
+<details open>
+<summary><strong>An independent review found problems my first team missed.</strong></summary>
 
-**A quote can match the source and still answer the wrong question.** Across eight annual reports, every quotation matched. Haiku used one assessment date for four questions about when problems were first identified. [How the spot check changed the scores](RESULTS.md#spot-check)
+Across six repository reviews, one Codex read added an estimated **28.67 medium-or-higher findings per job** beyond a Claude review round. Some counts came from sampling, and the scoring procedure changed after the pilot. [How I estimated the gain](RESULTS.md#paired-reviews)
+
+**How to apply it.** Give two reviewers the same snapshot and scope. Keep their notes separate until both finish, then verify the issues only one reviewer found.
+
+</details>
+
+<details>
+<summary><strong>A quote can match the source and still answer the wrong question.</strong></summary>
+
+Across eight annual reports, every quotation matched. Haiku used one assessment date for four questions about when problems were first identified. [How the spot check changed the scores](RESULTS.md#spot-check)
+
+**How to apply it.** Name the event first. If the report gives the date of an assessment, look for separate evidence of when the problem was first identified.
+
+</details>
 
 [**Explore all 18 techniques and lessons**](PRACTICES.md) · [What I would stop doing](PRACTICES.md#what-i-would-stop-doing)
 
@@ -50,16 +70,93 @@
 
 The first six workflows come from my own projects and experiments. I adapted the last two from research on numerical checks and writing.
 
-| Task | Procedure | How I judge the result |
-| --- | --- | --- |
-| [Research a question](METHODS.md#source-backed-research) | Scope the question, collect evidence in parallel, grade each claim, challenge the draft and synthesize. | Check the final text against each source. Record gaps and dates separately. |
-| [Pull facts from a document](METHODS.md#document-extraction) | Record the answer, supporting passage and location. Mark missing facts explicitly. | Match every date to its event. Check a sample of answers the reviewer accepted. |
-| [Review an entire repository](METHODS.md#whole-repository-review) | Assign specialists to different failure modes. Verify their claims, merge duplicates and compare with an isolated outside read. | Count additional verified problems at each severity. |
-| [Check a proposed defect](METHODS.md#five-check-verifier) | Reproduce it, compare the baseline, check intent, narrow the scope, then rate severity. | I developed these checks after one test of 85 claims on 13 pull requests. The full procedure remains untested. |
-| [Revise a patch](METHODS.md#one-revision) | Keep the original. Give the reviewer the issue, old code and patch. Revise once, then check both versions. | Count problems removed, retained and introduced separately. |
-| [Check a large Codex review](METHODS.md#batched-verification) | Group 4–6 claims by area. Give second reviewers a different question and batch related claims together. | Audit a sample of findings checked once. Track missed high-severity findings and rating changes. **Pilot.** |
-| [Check a calculation](METHODS.md#numerical-analysis) | Trace the inputs to their source. Set the units, period and tolerance, then recalculate independently. | Test a matching example and a deliberate mismatch. The check should flag only the mismatch. |
-| [Edit source-based writing](METHODS.md#writing-and-synthesis) | Compare each revised claim with its source. Keep the dates, population and conditions attached to the claim. | If one sentence became two, check that the source supports both. Watch for wording that turns an association into a cause. |
+<details>
+<summary><strong>Research a question</strong></summary>
+
+Scope the question, collect evidence in parallel, grade each claim, challenge the draft and synthesize.
+
+**How I judge the result.** Check the final text against each source. Record gaps and dates separately.
+
+[Full method](METHODS.md#source-backed-research)
+
+</details>
+
+<details>
+<summary><strong>Pull facts from a document</strong></summary>
+
+Record the answer, supporting passage and location. Mark missing facts explicitly.
+
+**How I judge the result.** Match every date to its event. Check a sample of answers the reviewer accepted.
+
+[Full method](METHODS.md#document-extraction)
+
+</details>
+
+<details>
+<summary><strong>Review an entire repository</strong></summary>
+
+Assign specialists to different failure modes. Verify their claims, merge duplicates and compare with an isolated outside read.
+
+**How I judge the result.** Count additional verified problems at each severity.
+
+[Full method](METHODS.md#whole-repository-review)
+
+</details>
+
+<details>
+<summary><strong>Check a proposed defect</strong></summary>
+
+Reproduce it, compare the baseline, check intent, narrow the scope, then rate severity.
+
+**How I judge the result.** I developed these checks after one test of 85 claims on 13 pull requests. The full procedure remains untested.
+
+[Full method](METHODS.md#five-check-verifier)
+
+</details>
+
+<details>
+<summary><strong>Revise a patch</strong></summary>
+
+Keep the original. Give the reviewer the issue, old code and patch. Revise once, then check both versions.
+
+**How I judge the result.** Count problems removed, retained and introduced separately.
+
+[Full method](METHODS.md#one-revision)
+
+</details>
+
+<details>
+<summary><strong>Check a large Codex review</strong></summary>
+
+Group 4–6 claims by area. Give second reviewers a different question and batch related claims together.
+
+**How I judge the result.** Audit a sample of findings checked once. Track missed high-severity findings and rating changes. **Pilot.**
+
+[Full method](METHODS.md#batched-verification)
+
+</details>
+
+<details>
+<summary><strong>Check a calculation</strong></summary>
+
+Trace the inputs to their source. Set the units, period and tolerance, then recalculate independently.
+
+**How I judge the result.** Test a matching example and a deliberate mismatch. The check should flag only the mismatch.
+
+[Full method](METHODS.md#numerical-analysis)
+
+</details>
+
+<details>
+<summary><strong>Edit source-based writing</strong></summary>
+
+Compare each revised claim with its source. Keep the dates, population and conditions attached to the claim.
+
+**How I judge the result.** If one sentence became two, check that the source supports both. Watch for wording that turns an association into a cause.
+
+[Full method](METHODS.md#writing-and-synthesis)
+
+</details>
 
 ### The seven practices I started with
 
