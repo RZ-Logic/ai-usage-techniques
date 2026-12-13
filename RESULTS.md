@@ -100,15 +100,36 @@ The two-finder runs used 30–31% fewer tokens for search and verification than 
 
 ## Paired reviews
 
-**Keep one independent Codex read alongside the Claude review.** I set the threshold at one additional medium-or-higher defect group per job. The lower end of the 90% interval cleared that threshold in the amended six-job analysis. Each job compared one full Claude review round and two independent Codex reads of the same repository snapshot. The readers never saw one another’s results.
+**Keep one independent Codex read alongside the Claude review.** I set the threshold at one additional medium-or-higher defect group per job. The lower end of the 90% interval cleared that threshold in the amended six-job analysis. Each job compared one full Claude review round and two separate Codex reads of the same repository snapshot. I gave the reviewers no results from the other reads.
 
 | Estimated contribution per job | Mean | 90% interval |
 | --- | ---: | ---: |
 | First Codex read beyond the internal round, medium or higher | 28.67 | 13.73 to 43.61 |
 | Same comparison, high or higher | 2.33 | −0.45 to 5.12 |
 | Internal round versus a second Codex read after the first, medium or higher | 8.64 | −2.81 to 20.10 |
+| Same comparison, high or higher | 0.42 | −0.07 to 0.90 |
 
-Of the estimated 172 additional medium-or-higher groups, 93 came from both Codex reads, 36 were individually accepted and 43 received estimated credit from sampling. Giving the 43 zero credit still leaves 21.50 per job. The sampled estimates cannot be described as 172 individually verified findings.
+### Results by job
+
+The first Codex read added an estimated **10 to 53** medium-or-higher defect groups per job beyond Claude. The **median was 21**. Jobs 2 and 3 contributed **103 of 172** estimated additions, about 60% of the total.
+
+| Job | Shared | Accepted | Projected | Total |
+| --- | ---: | ---: | ---: | ---: |
+| 1 (pilot) | 5 | 5 | 0 | 10 |
+| 2 | 27 | 8 | 15 | 50 |
+| 3 | 18 | 8 | 27 | 53 |
+| 4 | 13 | 4 | 0 | 17 |
+| 5 | 18 | 3 | 0 | 21 |
+| 6 | 12 | 8 | 1 | 21 |
+| **All six** | **93** | **36** | **43** | **172** |
+
+**Shared** means both Codex reads found a group that Claude missed. **Accepted** counts groups unique to the first Codex read that passed individual adjudication. **Projected** estimates how many of the remaining first-read-only groups would pass at that job’s sampled acceptance rate.
+
+For example, on job 3, both Codex reads found 18 groups that Claude missed. The first read alone found 35 more. All eight sampled groups passed adjudication, so the estimate gives credit to the other 27. Giving zero credit to all 43 projected groups across the six jobs leaves **21.50** additions per job.
+
+The second Codex read helps distinguish shared findings from single-reader findings. The test did not include a second Claude round after the first. It cannot tell us whether switching models beats repeating Claude.
+
+[Six anonymized job records](data/paired-reviews.json) · [Calculations and limitations](DATA.md#paired-review-calculations)
 
 The sampling code changed after the pilot. Treat the six-job summary as amended. Applying the original pilot rule strictly leaves five eligible jobs, below the planned six. Excluding the pilot gives 32.40 extra groups per job for Codex. The high-severity result and choice of second reviewer remain open.
 

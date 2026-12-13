@@ -1,8 +1,9 @@
-"""Recount the ledger, revision comparison and paired extraction grades offline."""
+"""Recount the ledger, paired reviews, revisions and extraction grades offline."""
 from collections import Counter
 from fractions import Fraction
-from math import comb
+from math import comb, sqrt
 from pathlib import Path
+from statistics import median, stdev
 import json
 import re
 
@@ -153,6 +154,70 @@ def check_filings():
         print(f'N3 {label} | Haiku {totals[0][0]} | Sol {totals[1][0]}')
 
 
+def check_paired_reviews():
+    """Reproduce the amended six-job analysis from aggregate counts."""
+    jobs = load('paired-reviews')
+    check([r['job'] for r in jobs] == list(range(1, 7)), 'Paired review IDs')
+    report = (ROOT / 'RESULTS.md').read_text(encoding='utf-8')
+    parts = []
+    for r in jobs:
+        label = f"Job {r['job']}"
+        check(r['pilot'] is (r['job'] == 1), label + ' pilot flag')
+        readers = [r[k] for k in ('claude_only', 'codex_1_only', 'codex_2_only')]
+        for reader in readers:
+            check(all(type(reader[k]) is int for k in ('found','judged','accepted','high_plus')),
+                  label + ' counts')
+            check(0 <= reader['accepted'] <= reader['judged'] <= reader['found']
+                  and reader['judged'] > 0
+                  and 0 <= reader['high_plus_estimate'] <= reader['high_plus'] <= reader['found'],
+                  label + ' sample')
+        for level in ('medium_plus', 'high_plus'):
+            result = r[level]
+            shared = result['both_codex_only']
+            check(type(shared) is int and 0 <= shared <= r['medium_plus']['both_codex_only'],
+                  label + ' shared')
+            if level == 'medium_plus':
+                claude, first, second = [Fraction(x['accepted'] * x['found'], x['judged'])
+                                         for x in readers]
+            else:
+                # Judged high-severity items retain their own rulings. The job
+                # tables give the estimates, but no separate high-only sample.
+                claude, first, second = [x['high_plus_estimate'] for x in readers]
+            check(round(float(shared + first), 2) == result['codex_extra'], label + ' extra')
+            check(round(float(claude - second), 2) == result['claude_minus_codex_2'],
+                  label + ' comparison')
+        m = r['medium_plus']
+        accepted = r['codex_1_only']['accepted']
+        projected = m['projected_codex_1_only']
+        row = (m['both_codex_only'], accepted, projected, m['codex_extra'])
+        check(projected >= 0 and sum(row[:3]) == row[3], label + ' projected')
+        title = str(r['job']) + (' (pilot)' if r['pilot'] else '')
+        check(f'| {title} | ' + ' | '.join(f'{v:g}' for v in row) + ' |' in report,
+              label + ' results table')
+        parts.append(row)
+    check([sum(col) for col in zip(*parts)] == [93, 36, 43, 172], 'Paired breakdown')
+    extra = [p[3] for p in parts]
+    check(median(extra) == 21 and sum(extra[1:]) / 5 == 32.4, 'Median and nonpilot mean')
+    check(sum(a+b for a,b,_,_ in parts) / 6 == 21.5, 'No projected credit')
+    print('6 paired reviews | 93 shared + 36 accepted + 43 projected | median 21')
+    for level, outcome, expected in [
+        ('medium_plus', 'codex_extra', (28.67, 13.73, 43.61)),
+        ('high_plus', 'codex_extra', (2.33, -0.45, 5.12)),
+        ('medium_plus', 'claude_minus_codex_2', (8.64, -2.81, 20.10)),
+        ('high_plus', 'claude_minus_codex_2', (0.42, -0.07, 0.90)),
+    ]:
+        # Match the original series script, including rounded per-job inputs.
+        values = [r[level][outcome] for r in jobs]
+        mean = sum(values) / len(values)
+        margin = 2.015 * stdev(values) / sqrt(len(values))  # two-sided 90%, df=5
+        summary = tuple(round(v, 2) for v in (mean, mean-margin, mean+margin))
+        check(summary == expected, level + ' ' + outcome)
+        avg, lo, hi = summary
+        check(f'| {avg:.2f} | {lo:.2f} to {hi:.2f} |'.replace('-', '−') in report,
+              level + ' ' + outcome + ' in RESULTS.md')
+        print(f'{level} {outcome} | mean {avg:.2f} | 90% interval {lo:.2f} to {hi:.2f}')
+
+
 def main():
     ledger, topics, pairs = map(load, ('ledger', 'topics', 'revisions'))
     check(len(set(r['row_id'] for r in ledger)) == len(ledger) == 375, 'Ledger IDs')
@@ -187,6 +252,7 @@ def main():
     print('Original grades', dict(sorted(grades.items())))
     check_review_records(ledger, direct)
     check_practice_links(topics)
+    check_paired_reviews()
     check(len(set(p['task'] for p in pairs)) == len(pairs) == 30, 'Task IDs')
     for p in pairs:
         check(all(isinstance(x, int) and x >= 0 for k,x in p.items() if k!='task'), p['task'])

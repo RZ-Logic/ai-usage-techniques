@@ -49,7 +49,7 @@
 <details open>
 <summary><strong>An independent review found problems my first team missed.</strong></summary>
 
-Across six repository reviews, one Codex read added an estimated **28.67 medium-or-higher findings per job** beyond a Claude review round. Some counts came from sampling, and the scoring procedure changed after the pilot. [How I estimated the gain](RESULTS.md#paired-reviews)
+Across six repository reviews, one Codex read added an estimated **28.67 medium-or-higher findings per job** beyond a Claude review round. The median was **21**. Some counts came from sampling, and the scoring procedure changed after the pilot. [See all six reviews](RESULTS.md#results-by-job) · [How I estimated the gain](RESULTS.md#paired-reviews)
 
 **How to apply it.** Give two reviewers the same snapshot and scope. Keep their notes separate until both finish, then verify the issues only one reviewer found.
 

@@ -1,0 +1,56 @@
+[
+  {
+    "job": 1,
+    "pilot": true,
+    "claude_only": {"found": 30, "high_plus": 0, "judged": 2, "accepted": 2, "high_plus_estimate": 0.0},
+    "codex_1_only": {"found": 5, "high_plus": 0, "judged": 5, "accepted": 5, "high_plus_estimate": 0.0},
+    "codex_2_only": {"found": 1, "high_plus": 0, "judged": 1, "accepted": 1, "high_plus_estimate": 0.0},
+    "medium_plus": {"both_codex_only": 5, "codex_extra": 10.0, "claude_minus_codex_2": 29.0, "projected_codex_1_only": 0},
+    "high_plus": {"both_codex_only": 0, "codex_extra": 0.0, "claude_minus_codex_2": 0.0}
+  },
+  {
+    "job": 2,
+    "pilot": false,
+    "claude_only": {"found": 26, "high_plus": 6, "judged": 8, "accepted": 6, "high_plus_estimate": 4.75},
+    "codex_1_only": {"found": 23, "high_plus": 0, "judged": 8, "accepted": 8, "high_plus_estimate": 0.0},
+    "codex_2_only": {"found": 29, "high_plus": 5, "judged": 8, "accepted": 8, "high_plus_estimate": 5.0},
+    "medium_plus": {"both_codex_only": 27, "codex_extra": 50.0, "claude_minus_codex_2": -9.5, "projected_codex_1_only": 15},
+    "high_plus": {"both_codex_only": 5, "codex_extra": 5.0, "claude_minus_codex_2": -0.25}
+  },
+  {
+    "job": 3,
+    "pilot": false,
+    "claude_only": {"found": 39, "high_plus": 1, "judged": 8, "accepted": 5, "high_plus_estimate": 0.62},
+    "codex_1_only": {"found": 35, "high_plus": 4, "judged": 8, "accepted": 8, "high_plus_estimate": 4.0},
+    "codex_2_only": {"found": 26, "high_plus": 0, "judged": 8, "accepted": 8, "high_plus_estimate": 0.0},
+    "medium_plus": {"both_codex_only": 18, "codex_extra": 53.0, "claude_minus_codex_2": -1.62, "projected_codex_1_only": 27},
+    "high_plus": {"both_codex_only": 4, "codex_extra": 8.0, "claude_minus_codex_2": 0.62}
+  },
+  {
+    "job": 4,
+    "pilot": false,
+    "claude_only": {"found": 33, "high_plus": 2, "judged": 8, "accepted": 5, "high_plus_estimate": 1.25},
+    "codex_1_only": {"found": 5, "high_plus": 0, "judged": 5, "accepted": 4, "high_plus_estimate": 0.0},
+    "codex_2_only": {"found": 8, "high_plus": 0, "judged": 8, "accepted": 8, "high_plus_estimate": 0.0},
+    "medium_plus": {"both_codex_only": 13, "codex_extra": 17.0, "claude_minus_codex_2": 12.62, "projected_codex_1_only": 0},
+    "high_plus": {"both_codex_only": 0, "codex_extra": 0.0, "claude_minus_codex_2": 1.25}
+  },
+  {
+    "job": 5,
+    "pilot": false,
+    "claude_only": {"found": 31, "high_plus": 0, "judged": 8, "accepted": 6, "high_plus_estimate": 0.0},
+    "codex_1_only": {"found": 5, "high_plus": 0, "judged": 5, "accepted": 3, "high_plus_estimate": 0.0},
+    "codex_2_only": {"found": 9, "high_plus": 0, "judged": 8, "accepted": 5, "high_plus_estimate": 0.0},
+    "medium_plus": {"both_codex_only": 18, "codex_extra": 21.0, "claude_minus_codex_2": 17.62, "projected_codex_1_only": 0},
+    "high_plus": {"both_codex_only": 1, "codex_extra": 1.0, "claude_minus_codex_2": 0.0}
+  },
+  {
+    "job": 6,
+    "pilot": false,
+    "claude_only": {"found": 18, "high_plus": 1, "judged": 8, "accepted": 7, "high_plus_estimate": 0.88},
+    "codex_1_only": {"found": 9, "high_plus": 0, "judged": 8, "accepted": 8, "high_plus_estimate": 0.0},
+    "codex_2_only": {"found": 12, "high_plus": 0, "judged": 8, "accepted": 8, "high_plus_estimate": 0.0},
+    "medium_plus": {"both_codex_only": 12, "codex_extra": 21.0, "claude_minus_codex_2": 3.75, "projected_codex_1_only": 1},
+    "high_plus": {"both_codex_only": 0, "codex_extra": 0.0, "claude_minus_codex_2": 0.88}
+  }
+]

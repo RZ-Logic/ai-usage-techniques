@@ -13,8 +13,9 @@ The private research snapshot is commit `0b80640` (December 13, 2026). Its paren
 | [topics.json](data/topics.json) | 37 topics | Original plan ID, short name, application, current-at-start flag, entry count and an everyday example |
 | [ledger.json](data/ledger.json) | 375 entries | Topic, original row ID, comparison, sample, metric, result, model, publication, location, limitations, ratings and review records |
 | [revisions.json](data/revisions.json) | 30 tasks | Original and revised defect-group counts plus retained, removed and introduced groups |
+| [paired-reviews.json](data/paired-reviews.json) | 6 review jobs | Per-reader counts, sample sizes, accepted groups and estimated differences at two severity thresholds |
 | [filing-grades.json](data/filing-grades.json) | 168 paired fields | Blind Haiku and Sol grades, judgment flags, sampled fields and amended grades |
-| [verify.py](verify.py) | Offline check | Check the evidence links and review records. Reproduce topic coverage, grade counts, revision totals, the primary sign test and N3 scoring changes. |
+| [verify.py](verify.py) | Offline check | Check the evidence links and review records. Reproduce topic coverage, grade counts, paired review estimates and intervals, revision totals, the primary sign test and N3 scoring changes. |
 
 ### Run the checks
 
@@ -32,6 +33,18 @@ Expected output includes `37 topics`, `375 records`, `217 recorded | 72 missing 
 - The main ledger combined 117 initial entries and 258 from the broader search. The export retains one row per original ID and uses the first code in the original topic field for indexing. H3, the personal failure log, had no primary entry. A topic can include indirect or descriptive evidence and several results from one paper. Counting entries does not measure how much a technique helps.
 - The grade and applicability fields retain the original judgments. Each entry has a `consistency_check` field. The optional `applicability_flag` identifies uncertainty recorded during grading, and `review_note` explains selected corrections or gaps. The [source corrections](#source-checks-and-corrections) cover eight rows. Some records have only a publication identifier and location.
 - The revision export uses the primary task table. It compares the sets of defect groups within each task, stores only counts and replaces the original task identifiers with P01–P30. A recorded zero on an unchanged patch can reflect the study’s tie policy. It cannot establish that the patch was free of errors.
+
+### Paired review calculations
+
+The [six job records](data/paired-reviews.json) come from the final per-job scoring tables for December 3–7. Each job used one Claude round (seven finders, three verifiers and a synthesis) and two Codex reads on the same snapshot. The export omits repository names, paths, individual findings and reviewer conversations. [Results by job](RESULTS.md#results-by-job)
+
+- Each reader’s `_only` block counts groups unique to that reader. At medium or higher, start with `accepted`. Add the unjudged count (`found` minus `judged`) multiplied by the reader’s accepted fraction on that job.
+- `high_plus` counts the subset rated high or higher. The original scoring kept individual decisions for judged groups and applied the medium-or-higher rate only to unjudged groups. The export includes the resulting `high_plus_estimate` from the scoring table. The checker uses those estimates directly because the public counts do not identify which high-severity items received individual rulings.
+- `codex_extra` adds the estimated first-Codex-only count to `both_codex_only`, the groups found by both Codex reads and missed by Claude. At medium or higher, `projected_codex_1_only` is the estimated first-read-only count minus the number individually accepted.
+- `claude_minus_codex_2` compares the extra coverage each would provide after the first Codex read. Subtract the estimated second-Codex-only count from the estimated Claude-only count. Anything both found cancels. Positive values favor Claude.
+- The original analysis rounded each job’s differences to two decimal places before averaging. Each job has equal weight. The 90% interval uses the sample standard deviation across jobs and a Student’s t multiplier of 2.015 with five degrees of freedom. It does not separately account for uncertainty in sampled acceptance rates.
+
+**Limits.** The sampling code changed after the pilot. The pilot produced the same scores on rerun, but retaining it makes this an amended analysis. Claude agents scored masked reports. Some intent rulings used model assistance. A separate check of job 2 accessed reproduction materials, so complete isolation of the checks is unverified. All 24 recorded votes on that job matched the submitted rulings. Codex memory settings were incompletely recorded.
 
 ### Workflow settings
 
@@ -109,6 +122,7 @@ The following are source identifiers for readers working from the original archi
 | `register-tests/review-size/RESULT.md` and its `run/defects-M1.csv` and `run/defects-M2.csv` | Which issues did the specialist and general reviews find separately and together? |
 | `register-tests/` and `stage-d/REGISTER.md` §4a | Which ranked tests ran and which remain open? |
 | `followup-review-pair/` | How were roles, batch size and incremental findings evaluated? |
+| `followup-review-pair/paired-test/` · `jobs/<n>/table.json` for jobs 1–6 and `SERIES-OUT.json` | Which job counts and rounded differences produced the paired estimates? |
 | `followup-review-pair/STEPA.md` and `batching-test/run/usage.json` under that folder | What did the second reviewer change, and how much did the first verification stage cost? |
 | `followup-review-pair/CHECK-RULE.md` and `batching-test/RESULT.md` under that folder | Which procedure was adopted and which version did the batching comparison test? |
 | `haiku-vs-sol/run/judge/verifier-technique.md` and `haiku-recheck-summary.md` in the same folder | How did the brief change? Which of the 85 verdicts changed category? |
