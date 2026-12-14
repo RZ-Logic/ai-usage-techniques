@@ -95,8 +95,12 @@ Of the verified claims, 17 of 28 for Codex and four of 14 for Claude relied on j
 | Prespecified rule | 4 | 1 | 25 | 0.375 |
 | Any new verified group per patch | 3 | 0 | 27 | 0.250 |
 | Claims verified by running code only | 3 | 1 | 26 | 0.625 |
+| Independent regrouping | 4 | 1 | 25 | 0.375 |
+| Package A alone | 2 | 0 | 13 | 0.500 |
+| Package B alone | 2 | 1 | 12 | 1.000 |
+| Patches with no verified review defect | 2 | 0 | 21 | 0.500 |
 
-Every alternative count leaned toward the red team. They reuse the same 30 patches: five differ under the prespecified rule and six under at least one rule. On the sixth, the arms tied 3 to 3 under the prespecified rule, while the run-only count favored the plain check 1 to 0. One package on its own met my rule for no difference.
+The [per-patch counts](data/redteam-patches.json) reproduce every row. Every alternative count leaned toward the red team. They reuse the same 30 patches: five differ under the prespecified rule and six under at least one rule. On the sixth, the arms tied 3 to 3 under the prespecified rule, while the run-only count favored the plain check 1 to 0. One package on its own met my rule for no difference.
 
 **What each critic added.** Over the review alone, the red team found 15 new verified groups on nine patches. On the 18 patches the review approved outright, it found six groups across three patches. The plain check found 11 on six patches, including three groups on one approved patch. Together they found 20: six by both, nine by the red team only and five by the plain check only. Counting one run per package (post hoc), the red team found 10 to 11 and the plain check five to seven.
 

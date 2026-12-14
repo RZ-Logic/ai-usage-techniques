@@ -22,7 +22,7 @@ BANNER = "assets/using-ai-well.webp"
 CI = "https://github.com/RZ-Logic/ai-usage-techniques/actions/workflows/ci.yml"
 PAGES = ("README", "PRACTICES", "METHODS", "INITIAL", "RESULTS", "CATALOGUE", "DATA")
 FILES = ("data/topics.json", "data/revisions.json", "data/filing-grades.json",
-         "data/paired-reviews.json", "verify.py", "LICENSE")
+         "data/paired-reviews.json", "data/redteam-patches.json", "verify.py", "LICENSE")
 NATIVE = MarkdownIt("commonmark", {"html": True}).enable("table")
 
 

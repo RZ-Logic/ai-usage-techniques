@@ -1,4 +1,4 @@
-"""Recount the ledger, paired reviews, revisions and extraction grades offline."""
+"""Recount the ledger, paired reviews, revisions, extraction grades and red-team counts offline."""
 from collections import Counter
 from fractions import Fraction
 from math import comb, sqrt
@@ -232,6 +232,66 @@ def check_paired_reviews():
         print(f'{level} {outcome} | mean {avg:.2f} | 90% interval {lo:.2f} to {hi:.2f}')
 
 
+def check_redteam():
+    rows = load('redteam-patches')
+    ids = [r['patch'] for r in rows]
+    check(ids == [f'{p}{i:02d}' for p in 'AB' for i in range(1, 16)], 'Red-team patch IDs')
+    counts = ('red', 'plain', 'red_regrouped', 'plain_regrouped', 'red_run_only', 'plain_run_only')
+    for r in rows:
+        check(r['package'] == r['patch'][0], r['patch'] + ' package')
+        check(all(type(r[k]) is bool for k in ('review_approved', 'review_verified_defect')),
+              r['patch'] + ' flags')
+        check(all(type(r[k]) is int and r[k] >= 0 for k in counts), r['patch'] + ' counts')
+        check(r['red_run_only'] <= r['red'] and r['plain_run_only'] <= r['plain'],
+              r['patch'] + ' run-only within primary')
+
+    def pairs(subset, red, plain):
+        return [(red(r), plain(r)) for r in rows if subset(r)]
+
+    every = lambda r: True
+    versions = [
+        ('Prespecified rule', pairs(every, lambda r: r['red'], lambda r: r['plain'])),
+        ('Independent regrouping', pairs(every, lambda r: r['red_regrouped'], lambda r: r['plain_regrouped'])),
+        ('Any new verified group per patch', pairs(every, lambda r: int(r['red'] > 0), lambda r: int(r['plain'] > 0))),
+        ('Claims verified by running code only', pairs(every, lambda r: r['red_run_only'], lambda r: r['plain_run_only'])),
+        ('Package A alone', pairs(lambda r: r['package'] == 'A', lambda r: r['red'], lambda r: r['plain'])),
+        ('Package B alone', pairs(lambda r: r['package'] == 'B', lambda r: r['red'], lambda r: r['plain'])),
+        ('Patches with no verified review defect',
+         pairs(lambda r: not r['review_verified_defect'], lambda r: r['red'], lambda r: r['plain'])),
+    ]
+    report = (ROOT / 'RESULTS.md').read_text(encoding='utf-8')
+    results = []
+    for label, data in versions:
+        ahead = sum(a > b for a, b in data)
+        behind = sum(a < b for a, b in data)
+        tied = len(data) - ahead - behind
+        n = ahead + behind
+        tail = sum(comb(n, i) for i in range(min(ahead, behind) + 1))
+        pvalue = min(Fraction(1), Fraction(2 * tail, 2 ** n))
+        results.append((ahead, behind, tied, pvalue))
+        check(f'| {label} | {ahead} | {behind} | {tied} | {float(pvalue):.3f} |' in report,
+              label + ' row in RESULTS.md')
+    check([r[:3] for r in results] == [(4, 1, 25), (4, 1, 25), (3, 0, 27), (3, 1, 26),
+                                       (2, 0, 13), (2, 1, 12), (2, 0, 21)], 'Red-team comparisons')
+    check(results[0][3] > Fraction(1, 20), 'Red-team primary not shown')
+    check(all(a > b for a, b, _, _ in results[1:]), 'Every alternative leans red')
+    red, plain = sum(r['red'] for r in rows), sum(r['plain'] for r in rows)
+    check((red, plain) == (15, 11), 'Red-team group totals')
+    check((sum(r['red'] > 0 for r in rows), sum(r['plain'] > 0 for r in rows)) == (9, 6),
+          'Red-team patches with new groups')
+    approved = [r for r in rows if r['review_approved']]
+    check(len(approved) == 18 and
+          (sum(r['red'] for r in approved), sum(r['red'] > 0 for r in approved)) == (6, 3) and
+          (sum(r['plain'] for r in approved), sum(r['plain'] > 0 for r in approved)) == (3, 1),
+          'Red-team groups on approved patches')
+    differ = {r['patch'] for r in rows if r['red'] != r['plain']}
+    anywhere = differ | {r['patch'] for r in rows if r['red_regrouped'] != r['plain_regrouped']
+                         or r['red_run_only'] != r['plain_run_only'] or (r['red'] > 0) != (r['plain'] > 0)}
+    check((len(differ), len(anywhere)) == (5, 6), 'Red-team differing patches')
+    print(f'Red team | {results[0][0]} ahead | {results[0][1]} behind | {results[0][2]} tied | '
+          f'p = {float(results[0][3]):.3f} | groups {red} to {plain}')
+
+
 def main():
     ledger, topics, pairs = map(load, ('ledger', 'topics', 'revisions'))
     check(len(set(r['row_id'] for r in ledger)) == len(ledger) == 375, 'Ledger IDs')
@@ -288,6 +348,7 @@ def main():
     print(f'{len(new)} with new problems | {mixed} also repaired a problem')
     print(f'Exact two-sided sign test p = {float(pvalue):.6f}')
     check_filings()
+    check_redteam()
 
 
 if __name__ == '__main__':

@@ -14,8 +14,9 @@ The private research snapshot is commit `0b80640` (December 13, 2026). Its paren
 | [ledger.json](data/ledger.json) | 375 entries | Topic, original row ID, comparison, sample, metric, result, model, publication, location, limitations, ratings and review records |
 | [revisions.json](data/revisions.json) | 30 tasks | Original and revised defect-group counts plus retained, removed and introduced groups |
 | [paired-reviews.json](data/paired-reviews.json) | 6 review jobs | Per-reader counts, sample sizes, accepted groups and estimated differences at two severity thresholds |
+| [redteam-patches.json](data/redteam-patches.json) | 30 patches | Anonymous red-team and plain-check counts of new verified groups per patch under the prespecified, regrouped and run-only rules, with the review's approval and verified-defect flags |
 | [filing-grades.json](data/filing-grades.json) | 168 paired fields | Blind Haiku and Sol grades, judgment flags, sampled fields and amended grades |
-| [verify.py](verify.py) | Offline check | Check the evidence links and review records. Reproduce topic coverage, grade counts, paired review estimates and intervals, revision totals, the primary sign test and N3 scoring changes. |
+| [verify.py](verify.py) | Offline check | Check the evidence links and review records. Reproduce topic coverage, grade counts, paired review estimates and intervals, revision totals, the primary sign test, N3 scoring changes and every red-team comparison. |
 
 ### Run the checks
 
@@ -25,7 +26,7 @@ Run this in the directory containing `verify.py` with Python 3.10 or newer. Only
 python verify.py
 ```
 
-Expected output includes `37 topics`, `375 records`, `217 recorded | 72 missing | 86 outside required set`, `19 personal entries | 20 linked research topics`, `12 better | 4 worse | 14 tied`, `p = 0.076813` and `N3 after spot check | Haiku 155 | Sol 164`. The script also checks the proposal types, the two ways of counting uncertain applicability, links between techniques and results, and both N3 date scenarios. It cannot rerun model calls, inspect the private review records, verify the original grading judgments or reconstruct the full development environments.
+Expected output includes `37 topics`, `375 records`, `217 recorded | 72 missing | 86 outside required set`, `19 personal entries | 20 linked research topics`, `12 better | 4 worse | 14 tied`, `p = 0.076813` `N3 after spot check | Haiku 155 | Sol 164` and `Red team | 4 ahead | 1 behind | 25 tied | p = 0.375 | groups 15 to 11`. The script also checks the proposal types, the two ways of counting uncertain applicability, links between techniques and results, and both N3 date scenarios. It cannot rerun model calls, inspect the private review records, verify the original grading judgments or reconstruct the full development environments.
 
 ### Build and test the interactive guide
 
