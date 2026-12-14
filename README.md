@@ -12,7 +12,7 @@
 
 <p align="center">
   <strong>I tested how AI teams divide work, catch mistakes and check sources.</strong><br/>
-  Published research and my own experiments · Rizwan&nbsp;Ahmed,&nbsp;ACCA · 12&nbsp;December&nbsp;2026
+  Published research and my own experiments · Rizwan&nbsp;Ahmed,&nbsp;ACCA · 13&nbsp;December&nbsp;2026
 </p>
 
 <p align="center">

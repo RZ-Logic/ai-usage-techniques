@@ -4,7 +4,7 @@
 
 ## What is included
 
-The private research snapshot is commit `0b80640` (December 13, 2026). Its parent `a6d0aa2` records the Sol settings, corrected N3 spot-check count and the verification rule adopted on December 11. The [monitored pilot](METHODS.md#batched-verification) now uses five checks and targeted second passes in batches. Commit `0b80640` records eight public ledger corrections in `stage-d/revision-log.md` §7. The experiments reported here ran through December 12. The raw workspaces, conversations, answer keys and private run records remain outside this edition.
+The private research snapshot is commit `0b80640` (December 13, 2026). Its parent `a6d0aa2` records the Sol settings, corrected N3 spot-check count and the verification rule adopted on December 11. The [monitored pilot](METHODS.md#batched-verification) now uses five checks and targeted second passes in batches. Commit `0b80640` records eight public ledger corrections in `stage-d/revision-log.md` §7. The experiments in this snapshot ran through December 12. The [red-team test](RESULTS.md#red-team-after-a-strong-review) ran on December 13 as a separate addition; its records are not in commit `0b80640`. The raw workspaces, conversations, answer keys and private run records remain outside this edition.
 
 [My techniques](PRACTICES.md) groups decisions and lessons by task. Several come from the same experiment. The [37 techniques](CATALOGUE.md) are the original research topics. Links between the two show where a lesson applies. The [375 entries](EVIDENCE.md) count external research records only.
 
@@ -143,6 +143,7 @@ The following are source identifiers for readers working from the original archi
 | `haiku-vs-sol/run/judge/verifier-technique.md` and `haiku-recheck-summary.md` in the same folder | How did the brief change? Which of the 85 verdicts changed category? |
 | `haiku-vs-sol/run/HAIKU-BRIEF.md` (arm H), `haiku-vs-sol/n1-scoring/RESULT.md` and `haiku-vs-sol/n2-research/RESULT.md` | How was the Haiku review set up? Where did it keep up with Sol, and what did the research workflow miss? |
 | `haiku-vs-sol/n3-filings/` · `PLAN.md`, `TASK.md`, `Judge/grading.md`, `SPOTCHECK.md`, `RESULT.md` | Which grades changed on the eight reports and how sensitive was the comparison to one date? |
+| `register-tests/redteam-slot/` · `PROTOCOL.md` (v1, hashed before launch), `RESULT.md` and `results/score.json` | Did a red-team critic find more than a plain check after a strong review? (December 13, separate from `0b80640`) |
 
 ### Additional project records
 

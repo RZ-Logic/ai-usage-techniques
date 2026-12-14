@@ -104,11 +104,11 @@ Related research topics · [V3](evidence/V3.md) · [V2](evidence/V2.md) · [M1](
 <details>
 <summary><strong>Keep current setup</strong> · A red-team critic led a plain check on four patches to one, short of my threshold.</summary>
 
-**What I found.** After a strong Opus 5.5 review of 30 patches, red-team critics added 15 new verified defect groups and plain checks of the same review added 11, each over two runs. For one run per package the counts were 10 to 11 against five to seven. Neither critic disputed any of the review’s own problems.
+**What I found.** After a strong Opus 5.5 review of 30 patches, red-team critics added 15 new verified defect groups and plain checks of the same review added 11, each over two runs. For one run per package (post hoc) the counts were 10 to 11 against five to seven. Neither critic disputed any of the review’s own problems.
 
 **How to apply it.** After a strong review, give one extra critic the same material and the review, and ask it to argue against the review. Check every point before acting on it. Count the new confirmed problems and the points that fail.
 
-**Limit.** The sign test gave *p* = 0.375. A clear result needed 6 to 0. The red team made 2.4 times as many claims, and 59% of them failed outright, against 34% for the plain check. Its critics cost about 20% more, and about 72% more including the checks. I tested read-only critics on code review in one repository, with Claude in every role.
+**Limit.** The sign test gave *p* = 0.375. The smallest split that could have passed was 6 to 0, with every alternative count agreeing. The red team made 2.4 times as many claims, and 59% of them failed outright, against 34% for the plain check. Its critics cost about 20% more, and about 72% more including the checks (estimated). I tested read-only critics on code review in one repository, with Claude in every role.
 
 [Red-team comparison](RESULTS.md#red-team-after-a-strong-review) · [Reviewer bench](RESULTS.md#reviewer-comparison)
 

@@ -86,7 +86,7 @@ Of the verified claims, 17 of 28 for Codex and four of 14 for Claude relied on j
 
 **Setup.** I reused the 30 patches and the Claude Opus 5.5 Max review from the [reviewer comparison](#reviewer-comparison). That review named 21 problems, and 14 held up when checked again for this test. It approved 18 patches outright. Eight Opus 5.5 critics at xhigh effort read the patches and the review without running code or editing files. The patches formed two packages of 15, and each arm ran twice on each package. The red-team critic argued against the review on every patch, even where it agreed. The plain critic checked the review and reported nothing where it found nothing. Checker agents checked every claim by running the code where they could, without knowing which critic made it.
 
-**Decision rule, set before the run.** For each patch I counted new verified defect groups: groups with a verified claim from either of the arm’s two runs and no verified claim from the review. An exact two-sided sign test compared the arms over the patches where the counts differed. Calling a winner needed *p* at most 0.05 and six alternative counts leaning the same way. With 30 patches, the weakest split that reaches 5% is 6 to 0.
+**Decision rule, set before the run.** For each patch I counted new verified defect groups: groups with a verified claim from either of the arm’s two runs and no verified claim from the review. An exact two-sided sign test compared the arms over the patches where the counts differed. Calling a winner needed *p* at most 0.05 and all six alternative counts leaning the same way. The smallest split that reaches 5% is 6 to 0; larger splits such as 8 to 1 also qualify.
 
 **Result: inconclusive.**
 
@@ -96,9 +96,9 @@ Of the verified claims, 17 of 28 for Codex and four of 14 for Claude relied on j
 | Any new verified group per patch | 3 | 0 | 27 | 0.250 |
 | Claims verified by running code only | 3 | 1 | 26 | 0.625 |
 
-Every alternative count leaned toward the red team, but they recut the same five patches where the arms differed. One package on its own met my rule for no difference.
+Every alternative count leaned toward the red team. They reuse the same 30 patches: five differ under the prespecified rule and six under at least one rule. On the sixth, the arms tied 3 to 3 under the prespecified rule, while the run-only count favored the plain check 1 to 0. One package on its own met my rule for no difference.
 
-**What each critic added.** Over the review alone, the red team found 15 new verified groups on nine patches, three of them on patches the review had approved. The plain check found 11 on six patches, one of them on an approved patch. Together they found 20: six by both, nine by the red team only and five by the plain check only. Counting one run per package (post hoc), the red team found 10 to 11 and the plain check five to seven.
+**What each critic added.** Over the review alone, the red team found 15 new verified groups on nine patches. On the 18 patches the review approved outright, it found six groups across three patches. The plain check found 11 on six patches, including three groups on one approved patch. Together they found 20: six by both, nine by the red team only and five by the plain check only. Counting one run per package (post hoc), the red team found 10 to 11 and the plain check five to seven.
 
 **Precision.** The red team made 93 claims and 26 were verified (28%). The plain check made 38 and 17 were verified (45%). The checkers found that 55 of the red team’s claims (59%) and 13 of the plain check’s (34%) described no defect or a failure that does not happen. The review’s own 21 claims had 14 verified (67%).
 
@@ -106,13 +106,13 @@ Every alternative count leaned toward the red team, but they recut the same five
 
 **Run to run.** The red team’s two runs on a package shared six of its 15 groups. The plain check’s shared one of 11. Pooling two runs therefore narrows the gap.
 
-**Cost.** By reported API-equivalent cost, the red-team critics cost about 20% more than the plain ones. The red team made 2.4 times as many claims, so most of its extra cost landed in checking. Including the checks, it cost about 72% more. I split the shared checking cost by each arm’s share of the claims (inferred). On that basis a new verified group cost about 1.3 times as much over both runs and about the same for one run per package.
+**Cost.** By reported API-equivalent cost, the red-team critics cost about 20% more than the plain ones. The red team made 2.4 times as many claims, so most of its extra cost landed in checking. Including the checks, it cost about 72% more. I split each checker folder’s cost in each round equally over the claims it checked there, the review’s included, and left out the regrouping cost (inferred). On that basis a new verified group cost about 1.3 times as much over both runs and about the same for one run per package (post hoc).
 
-**One checker fault.** One checker folder returned no readable answer in either attempt in either round. Its 12 claims on one patch (six red team, five plain check, one review) count as not checkable. The answers it wrote rated all 12 as problems already present before the patch (post hoc), so none would have been verified. No verified count, alternative count or verdict changes.
+**One checker fault.** For one patch, scoring accepted none of the checker’s four attempts over two rounds: three wrote a quoted header the parser rejects, and one was voided under the path rule. Its 12 claims (six red team, five plain check, one review) count as not checkable; one claim on another patch was also not checkable, 13 in all. Read afterwards, all four excluded answers rated the 12 claims as problems already present before the patch (post hoc), so none would have been verified. No verified count, alternative count or verdict changes.
 
-**My decision.** For output this is a win, but not a clear one. The red team found more on every count, at lower precision, and never attacked the review’s own points. I keep one red-team critic after a strong review and check every point it raises. Unchecked, 59% of its points would have been acted on without holding up.
+**My decision.** For output this is a win, but not a clear one. The red team found more on every count, at lower precision, and never attacked the review’s own points. I keep one red-team critic after a strong review and check every point it raises, because 55 of its 93 claims failed outright in this test.
 
-**Limits.** One repository and 30 patches. Claude wrote the patches and the review, ran both critics and did the checking. The critics could not run code, and each arm had one stance wording. This tested code review only. I mostly use red teams on reports, readings and protocols, and those remain untested. At this size only a difference near twice the plain check’s rate was likely to show (inferred). A test about eight times larger would likely settle it.
+**Limits.** One repository and 30 patches. Claude wrote the patches and the review, ran both critics and did the checking. The critics could not run code, and each arm had one stance wording. This tested code review only. I mostly use red teams on reports, readings and protocols, and those remain untested. At this size, a red team that found each defect twice as often as the plain check was declared the winner in only 24% of my pre-run simulations (inferred). A larger test would detect a difference more often; how large it needs to be depends on the underlying rates and the decision rule.
 
 ## Review coverage
 
